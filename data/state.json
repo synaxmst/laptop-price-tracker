@@ -1,0 +1,45 @@
+{
+ "alerted": {},
+ "failures": {
+  "Croma|316160": 1,
+  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 1,
+  "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83M0CTO1WWIN2": 1,
+  "Reliance Digital|9263265": 1,
+  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 1,
+  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 1
+ },
+ "last_seen": {
+  "Amazon|B0FY33Z1YB": [
+   179790,
+   "ok"
+  ],
+  "Flipkart|itm07fa55fee8239": [
+   186490,
+   "ok"
+  ],
+  "Flipkart|itm0eff8c6ef94a7": [
+   179990,
+   "ok"
+  ],
+  "Flipkart|itm397e9698a1fa7": [
+   159899,
+   "unavailable"
+  ],
+  "Flipkart|itm941aa64dad2a5": [
+   198000,
+   "ok"
+  ],
+  "Flipkart|itmabdfb2dd5fa1e": [
+   145199,
+   "unavailable"
+  ],
+  "Vijay Sales|240724": [
+   null,
+   "unavailable"
+  ],
+  "Vijay Sales|258691": [
+   199490,
+   "unavailable"
+  ]
+ }
+}
