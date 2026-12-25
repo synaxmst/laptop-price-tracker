@@ -1,0 +1,54 @@
+name: Check prices
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"   # every 2 hours (UTC); GitHub can start it late
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: Only send a test alert
+        type: boolean
+        default: false
+
+permissions:
+  contents: write            # to save the price history
+  issues: write              # to send alerts
+
+concurrency:
+  group: track
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GITHUB_TOKEN: ${{ github.token }}   # GitHub supplies this by itself
+      # Optional: only for sending from your own Gmail instead
+      EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+      EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
+      EMAIL_TO: ${{ secrets.EMAIL_TO }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Send a test alert
+        if: ${{ inputs.test_alert }}
+        run: python -m tracker --test-alert
+      - if: ${{ !inputs.test_alert }}
+        run: playwright install --with-deps chromium
+      - name: Check prices
+        if: ${{ !inputs.test_alert }}
+        run: python -m tracker
+      - name: Save price history
+        if: ${{ !cancelled() && !inputs.test_alert }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Update prices"
+          git pull --rebase && git push
