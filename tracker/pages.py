@@ -7,6 +7,7 @@ import urllib.request
 from dataclasses import dataclass
 from urllib.parse import urljoin, urlsplit
 
+from playwright.sync_api import TimeoutError as PlaywrightTimeout
 from protego import Protego
 
 from . import prices, specs
@@ -123,7 +124,7 @@ def read_product(page, item: dict, floor: int, wait_s: int = 20) -> Result:
     elif prices.squash(item["model"]) not in prices.squash(names + " " + text):
         res.status, res.note = "mismatch", f"model {item['model']} is not on the page"
     elif prices.UNAVAILABLE.search(region[:1500]) or "outofstock" in data.get("stock", "").lower():
-        res.status, res.price = "unavailable", price
+        res.status = "unavailable"           # no price: sold-out pages show other laptops' prices
     elif price:
         res.status, res.price = "ok", price
     else:
@@ -168,7 +169,8 @@ def read_listing(page, item: dict, rules: dict, floor: int) -> tuple[list[Result
         title = max((line.strip() for line in card["text"].splitlines()), key=len)[:200]
         out = prices.UNAVAILABLE.search(card["text"])
         found.append(Result(item["store"], title, urljoin(item["url"], card["href"]),
-                            "unavailable" if out else "ok" if price else "error", price, "found on a category page"))
+                            "unavailable" if out else "ok" if price else "error",
+                            None if out else price, "found on a category page"))
     return found, ""
 
 
@@ -189,14 +191,21 @@ def read_lenovo_cto(page, item: dict, floor: int) -> Result:
         box = option(name)
         return box.count() > 0 and (box.get_attribute("aria-checked") == "true" or box.is_checked())
 
+    def click(target):
+        """A cookie or offer banner can cover the page, so fall back to clicking the element directly."""
+        try:
+            target.click(timeout=5_000)
+        except PlaywrightTimeout:
+            target.dispatch_event("click", timeout=5_000)
+        page.wait_for_timeout(2500)
+
     def accept_change():
         """Lenovo swaps parts that no longer fit together. Accept only if the RTX 5060 stays."""
         dialog = page.get_by_role("dialog").filter(has_text=re.compile("want to proceed", re.I))
         if dialog.count() and dialog.first.is_visible():
             if re.search(r"Replaced With[^\n]*RTX.{0,3}\s*50[0-57-9]0", dialog.first.inner_text()):
                 return
-            dialog.first.get_by_role("button", name="Yes", exact=True).click()
-            page.wait_for_timeout(2500)
+            click(dialog.first.get_by_role("button", name="Yes", exact=True))
 
     def total():
         m = TOTAL.search(body_text(page))
@@ -209,9 +218,9 @@ def read_lenovo_cto(page, item: dict, floor: int) -> Result:
         if not option(name).count():
             res.status, res.note = "unavailable", f"option not offered: {name}"
             return res
+        accept_change()                      # this question can also appear late
         if not checked(name):
-            option(name).click()
-            page.wait_for_timeout(2500)
+            click(option(name))
             accept_change()
 
     last = None
