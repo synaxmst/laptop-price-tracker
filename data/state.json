@@ -1,12 +1,12 @@
 {
  "alerted": {},
  "failures": {
-  "Amazon|B0FY33Z1YB": 1,
-  "Croma|316160": 2,
-  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 2,
-  "Reliance Digital|9263265": 2,
-  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 2,
-  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 2
+  "Amazon|B0FY33Z1YB": 2,
+  "Croma|316160": 3,
+  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 3,
+  "Reliance Digital|9263265": 3,
+  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 3,
+  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 3
  },
  "last_seen": {
   "Amazon|B0FY33Z1YB": [
