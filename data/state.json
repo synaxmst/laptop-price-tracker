@@ -1,20 +1,39 @@
 {
  "alerted": {
+  "Flipkart|itm07fa55fee8239": {
+   "level": "buy",
+   "price": 115990
+  },
+  "Flipkart|itm0eff8c6ef94a7": {
+   "level": "buy",
+   "price": 104990
+  },
   "Flipkart|itm4258682d8b436": {
-   "level": "close",
-   "price": 140990
+   "level": "buy",
+   "price": 119990
+  },
+  "Flipkart|itm6438f9a1e531a": {
+   "level": "buy",
+   "price": 114990
+  },
+  "Flipkart|itm941aa64dad2a5": {
+   "level": "buy",
+   "price": 119990
+  },
+  "Flipkart|itmb8efdf6b1c10a": {
+   "level": "buy",
+   "price": 119990
   }
  },
  "failures": {
-  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws": 7,
-  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws": 7,
-  "Amazon|B0FY33Z1YB": 1,
-  "Croma|316160": 12,
-  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 12,
+  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws": 8,
+  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws": 8,
+  "Croma|316160": 13,
+  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 13,
   "Flipkart|https://www.flipkart.com/gaming/gaming-laptops/pr?sid=4rr%2Ctz1": 1,
-  "Reliance Digital|9263265": 12,
-  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 12,
-  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 12
+  "Reliance Digital|9263265": 13,
+  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 13,
+  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 13
  },
  "last_seen": {
   "Amazon|B0FY33Z1YB": [
@@ -26,7 +45,7 @@
    "ok"
   ],
   "Flipkart|itm07fa55fee8239": [
-   186490,
+   115990,
    "ok"
   ],
   "Flipkart|itm08bbf58218363": [
@@ -34,7 +53,7 @@
    "ok"
   ],
   "Flipkart|itm0eff8c6ef94a7": [
-   179990,
+   104990,
    "ok"
   ],
   "Flipkart|itm111d032f1afb1": [
@@ -50,7 +69,7 @@
    "unavailable"
   ],
   "Flipkart|itm4258682d8b436": [
-   140990,
+   119990,
    "ok"
   ],
   "Flipkart|itm45464a7ec8250": [
@@ -58,7 +77,7 @@
    "unavailable"
   ],
   "Flipkart|itm4a94b60efda9c": [
-   269990,
+   279490,
    "ok"
   ],
   "Flipkart|itm59838fd89d02e": [
@@ -70,7 +89,7 @@
    "ok"
   ],
   "Flipkart|itm6438f9a1e531a": [
-   236990,
+   114990,
    "ok"
   ],
   "Flipkart|itm7485ce6c208d0": [
@@ -78,7 +97,7 @@
    "ok"
   ],
   "Flipkart|itm941aa64dad2a5": [
-   198000,
+   119990,
    "ok"
   ],
   "Flipkart|itma462b2a58a46a": [
@@ -102,7 +121,7 @@
    "ok"
   ],
   "Flipkart|itmb8efdf6b1c10a": [
-   224990,
+   119990,
    "ok"
   ],
   "Flipkart|itmc6d30f6de45a2": [
@@ -118,7 +137,7 @@
    "ok"
   ],
   "Flipkart|itmde630859152d4": [
-   201990,
+   177990,
    "ok"
   ],
   "Flipkart|itme140bc7778f30": [
