@@ -1,6 +1,6 @@
 # Latest prices
 
-Checked 2026-12-26 13:52 IST
+Checked 2026-12-26 14:09 IST
 
 | Price | Store | Laptop | Status |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Checked 2026-12-26 13:52 IST
 | ₹3,59,517 | Flipkart | [RTX 5070 Ti, Core Ultra 9 275HX, 32GB RAM, 1TB SSD / lenovo intel core ultra 9 275hx 32 gb 1 tb ssd windows 11 home 12 gb graphics nvidia geforce rtx 5070 ti legion pro 5 16](https://www.flipkart.com/lenovo-intel-core-ultra-9-275hx-32-gb-1-tb-ssd-windows-11-home-12-gb-graphics-nvidia-geforce-rtx-5070-ti-legion-pro-5-16iax10h-gaming-laptop/p/itmae2e498411181) | ok |
 | ₹5,02,096 | Flipkart | [RTX 5080, Core Ultra 9 386H, 32GB RAM, 2TB SSD / asus rog zephyrus g16 oled 2026 intel core ultra 9 386h latest 32 gb 2 tb ssd windows 11 home 16 gb graphics nvidia gefo](https://www.flipkart.com/asus-rog-zephyrus-g16-oled-2026-intel-core-ultra-9-386h-latest-32-gb-2-tb-ssd-windows-11-home-16-gb-graphics-nvidia-geforce-rtx-5080-240-hz-gu606aw-tb043ws-gaming-laptop/p/itm7485ce6c208d0) | ok |
 | ₹6,00,937 | Flipkart | [RTX 5090, Core Ultra 9 275HX, 64GB RAM, 2TB SSD / asus rog strix scar 18 2025 ai pc office 2024 m365 basic intel core ultra 9 275hx 64 gb 2 tb ssd windows 11 home 24 gb g](https://www.flipkart.com/asus-rog-strix-scar-18-2025-ai-pc-office-2024-m365-basic-intel-core-ultra-9-275hx-64-gb-2-tb-ssd-windows-11-home-24-gb-graphics-nvidia-geforce-rtx-5090-240-hz-175-w-g835lx-sa187ws-gaming-laptop/p/itmaa7765cdca66e) | ok |
-| - | Croma | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.croma.com/asus-tuf-f16-fx608jmr-rv049ws-intel-core-i7-14th-generation-gaming-laptop-16gb-1tb-ssd-windows-11-home-8gb-graphics-16-inch-165-hz-full-hd-ips-display-nvidia-geforce-rtx-5060-ms-office-home-2024-jaeger-gray-2-20-kg-/p/316160) | blocked |
+| - | Croma | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.croma.com/asus-tuf-f16-fx608jmr-rv049ws-intel-core-i7-14th-generation-gaming-laptop-16gb-1tb-ssd-windows-11-home-8gb-graphics-16-inch-165-hz-full-hd-ips-display-nvidia-geforce-rtx-5060-ms-office-home-2024-jaeger-gray-2-20-kg-/p/316160) | robots |
 | - | Reliance Digital | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.reliancedigital.in/product/asus-tuf-f16-fx608jmr-rv049ws-gaming-laptop-intel-core-i7-14650hx16-gb1-tb-ssd8-gb-nvidia-geforce-rtx-5060-laptop-gpuwindows-11-homemicrosoft-office-2024wuxga-4064-cm-16-inch-jaeger-gray-mbp1vw-9263265) | blocked |
 | - | Vijay Sales | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.vijaysales.com/p/240724/asus-tuf-f16-gaming-laptop-intel-core-i7-16gb-ddr5-ram-1tb-ssd-16-inch-40-64-cm-fhd-display-nvidia-rtx-5060-8gb-graphics-windows-11-ms-office-fx608jmr-rv049ws) | unavailable |
 | - | Amazon | [Lenovo Legion 5 Ryzen 7 260 RTX 5060 16GB RAM 1TB SSD](https://www.amazon.in/Lenovo-Legion-Windows-83M00074IN-Powered/dp/B0FY33Z1YB) | error |
@@ -52,6 +52,6 @@ Checked 2026-12-26 13:52 IST
 | - | Lenovo CTO | [Lenovo Legion Pro 5i Gen 10 Intel 83LU](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LUCTO1WWIN2) | unavailable |
 | - | HP Store | [RTX 5070, Core i9-14900HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0201tx dw8k9pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0201tx-dw8k9pa-acj) | unavailable |
 | - | HP Store | [RTX 5060, Core i7-14650HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0076tx bl2d8pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0076tx-bl2d8pa-acj) | unavailable |
-| - | Croma | [Category page](https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806) | blocked |
+| - | Croma | [Category page](https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806) | robots |
 | - | Reliance Digital | [Category page](https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa) | blocked |
 | - | Reliance Digital | [Category page](https://www.reliancedigital.in/collection/gaming-laptops-above-125000) | blocked |
