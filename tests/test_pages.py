@@ -127,6 +127,20 @@ def test_amazon_page_with_a_second_hidden_heading(page):
     assert (r.status, r.price) == ("ok", 149990), r.note
 
 
+def test_other_laptops_on_the_page_are_not_read(page):
+    """An advert above the real price must not become this laptop's price, even if the real price is missing."""
+    item = product("Flipkart")
+    advert = ("<div><a href='/acer-aspire/p/itmother1'>Acer Aspire i5</a><p>₹1,04,990</p></div>"
+              "<div><a href='/hp-15/p/itmother2'><p>HP 15</p><p>₹1,14,990</p></a></div>")
+    data = '<script type="application/ld+json">{"@type":"Product","name":"ASUS TUF","offers":{"price":"198000.00"}}</script>'
+    html = f"<div><h1>ASUS TUF F16 {item['model']}</h1></div><div>{advert}</div><div>REAL</div>{data}"
+    serve(page, item["url"], html.replace("REAL", "<p>13% ₹1,98,000</p><p>Buy now</p>"))
+    r = pages.read_product(page, item, FLOOR, wait_s=4)
+    assert (r.status, r.price, r.listed) == ("ok", 198000, 198000)
+    serve(page, item["url"], html.replace("REAL", "<p>Buy now</p>"))
+    assert pages.read_product(page, item, FLOOR, wait_s=3).status == "error"
+
+
 def test_amazon_says_why_there_is_no_price(page):
     item = next(i for i in CFG["products"] if i["store"] == "Amazon")
     serve(page, item["url"], f"<h1>Lenovo Legion 5</h1><p>{item['model']}</p><p>This item cannot be shipped to your location.</p>")
