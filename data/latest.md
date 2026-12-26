@@ -1,6 +1,6 @@
 # Latest prices
 
-Checked 2026-12-26 09:36 IST
+Checked 2026-12-26 09:44 IST
 
 | Price | Store | Laptop | Status |
 |---|---|---|---|
@@ -11,6 +11,7 @@ Checked 2026-12-26 09:36 IST
 | ₹1,79,790 | Amazon | [Lenovo Legion 5 Ryzen 7 260 RTX 5060 16GB RAM 1TB SSD](https://www.amazon.in/Lenovo-Legion-Windows-83M00074IN-Powered/dp/B0FY33Z1YB) | ok |
 | ₹1,79,990 | Flipkart | [HP HyperX Omen 15 i7-14650HX RTX 5060 24GB RAM 1TB SSD](https://www.flipkart.com/hp-hyperx-omen-intel-core-i7-14th-gen-14650-hx-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-15ga0005tx-gaming-laptop/p/itm0eff8c6ef94a7) | ok |
 | ₹1,86,490 | Flipkart | [Lenovo Legion 5 Ryzen 7 260 RTX 5060 16GB RAM 1TB SSD](https://www.flipkart.com/lenovo-legion-5-2025-amd-ryzen-7-octa-core-260-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-165-hz-15ahp10-gaming-laptop/p/itm07fa55fee8239) | ok |
+| ₹1,89,999 | Flipkart | [RTX 5060, Core i7 14th gen, 16GB RAM, 1TB SSD / dell alienware 16 aurora i7 14th gen microsoft office home 2024 intel core 7 240h 16 gb 1 tb ssd windows 11 home 8 gb gr](https://www.flipkart.com/dell-alienware-16-aurora-i7-14th-gen-microsoft-office-home-2024-intel-core-7-240h-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-oan1625000901mino-gaming-laptop/p/itm5d0745cd0e132) | ok |
 | ₹1,98,000 | Flipkart | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.flipkart.com/asus-tuf-gaming-f16-2025-office-2024-m365-basic-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-165-hz-fx608jmr-rv049ws-laptop/p/itm941aa64dad2a5) | ok |
 | ₹2,01,990 | Flipkart | [ASUS TUF F16 2026 i7-14650HX RTX 5050 16GB RAM 1TB SSD](https://www.flipkart.com/asus-tuf-gaming-f16-2026-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-144-hz-fx608jhi-tu225ws-laptop/p/itmde630859152d4) | ok |
 | ₹2,03,853 | Lenovo CTO | [RTX 5060, Ryzen 7 260, 16GB RAM, 1TB SSD / Lenovo Legion 5 Gen 10 AMD](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83M0CTO1WWIN2) | ok |
@@ -27,6 +28,7 @@ Checked 2026-12-26 09:36 IST
 | ₹2,67,733 | Lenovo CTO | [RTX 5070, Core Ultra 9 275HX, 16GB RAM, 1TB SSD / Lenovo Legion Pro 5i Gen 10 Intel 83F3 (2)](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F3CTO1WWIN2) | ok |
 | ₹2,69,990 | Flipkart | [ASUS TUF F16 2026 i7-14650HX RTX 5070 16GB RAM 1TB SSD](https://www.flipkart.com/asus-tuf-gaming-f16-2026-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5070-165-hz-fx608jpr-qt073ws-laptop/p/itm4a94b60efda9c) | ok |
 | ₹3,24,999 | Flipkart | [RTX 5070, Core i7-14650HX, 16GB RAM, 1TB SSD / acer predator helios neo 16 intel core i7 14th gen 14650hx 16 gb 1 tb ssd windows 11 home 12 gb graphics nvidia geforce ](https://www.flipkart.com/acer-predator-helios-neo-16-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-12-gb-graphics-nvidia-geforce-rtx-5070-phn16-i31-gaming-laptop/p/itm111d032f1afb1) | ok |
+| ₹3,59,517 | Flipkart | [RTX 5070 Ti, Core Ultra 9 275HX, 32GB RAM, 1TB SSD / lenovo intel core ultra 9 275hx 32 gb 1 tb ssd windows 11 home 12 gb graphics nvidia geforce rtx 5070 ti legion pro 5 16](https://www.flipkart.com/lenovo-intel-core-ultra-9-275hx-32-gb-1-tb-ssd-windows-11-home-12-gb-graphics-nvidia-geforce-rtx-5070-ti-legion-pro-5-16iax10h-gaming-laptop/p/itmae2e498411181) | ok |
 | ₹5,02,096 | Flipkart | [RTX 5080, Core Ultra 9 386H, 32GB RAM, 2TB SSD / asus rog zephyrus g16 oled 2026 intel core ultra 9 386h latest 32 gb 2 tb ssd windows 11 home 16 gb graphics nvidia gefo](https://www.flipkart.com/asus-rog-zephyrus-g16-oled-2026-intel-core-ultra-9-386h-latest-32-gb-2-tb-ssd-windows-11-home-16-gb-graphics-nvidia-geforce-rtx-5080-240-hz-gu606aw-tb043ws-gaming-laptop/p/itm7485ce6c208d0) | ok |
 | ₹6,00,937 | Flipkart | [RTX 5090, Core Ultra 9 275HX, 64GB RAM, 2TB SSD / asus rog strix scar 18 2025 ai pc office 2024 m365 basic intel core ultra 9 275hx 64 gb 2 tb ssd windows 11 home 24 gb g](https://www.flipkart.com/asus-rog-strix-scar-18-2025-ai-pc-office-2024-m365-basic-intel-core-ultra-9-275hx-64-gb-2-tb-ssd-windows-11-home-24-gb-graphics-nvidia-geforce-rtx-5090-240-hz-175-w-g835lx-sa187ws-gaming-laptop/p/itmaa7765cdca66e) | ok |
 | - | Croma | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.croma.com/asus-tuf-f16-fx608jmr-rv049ws-intel-core-i7-14th-generation-gaming-laptop-16gb-1tb-ssd-windows-11-home-8gb-graphics-16-inch-165-hz-full-hd-ips-display-nvidia-geforce-rtx-5060-ms-office-home-2024-jaeger-gray-2-20-kg-/p/316160) | blocked |
