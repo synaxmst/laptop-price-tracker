@@ -188,12 +188,47 @@ def read_listing(page, item: dict, rules: dict, floor: int) -> tuple[list[Result
 TOTAL = re.compile(r"₹\s*([\d,]{6,})\s*Incl\.?\s*Shipping", re.I)
 
 
-def read_lenovo_cto(page, item: dict, floor: int) -> Result:
-    """Pick RTX 5060, 16 GB and 1 TB in Lenovo's configurator and read the total. Never adds to cart."""
+CTO_CODE = re.compile(r"\b([0-9A-Z]{4}CTO1WWIN\d)\b", re.I)
+CTO_URL = "https://www.lenovo.com/in/en/configurator/cto/?bundleId="
+
+
+def find_lenovo_builds(page, url: str) -> tuple[list[str], str]:
+    """Links to every custom build named on a Lenovo category page, and a note when it could not be read."""
+    if reason := open_page(page, url):
+        return [], reason
+    codes = set()
+    for _ in range(10):                      # products load while scrolling
+        page.wait_for_timeout(1500)
+        page.mouse.wheel(0, 3000)
+        codes |= {c.upper() for c in CTO_CODE.findall(page.content())}
+    return [CTO_URL + c for c in sorted(codes)], ""
+
+
+def cheapest_fit(names: list[str], rules: dict) -> dict:
+    """From the options offered, the cheapest set that fits the rules: {part: (label, name pattern)}."""
+    def values(pattern):
+        return sorted({int(m[1]) for n in names if (m := re.search(pattern, n, re.I))})
+
+    gpus = [g for g in values(r"RTX\W{0,3}\s*(\d{4})(?!\s*Ti)") if g >= rules["gpu_min"]]
+    gpu = next((g for g in gpus if g >= 5060), gpus[0] if gpus else None)     # 5060 is the target, 5050 the backup
+    ram = next((r for r in values(r"^(\d+) ?GB (?:LP)?DDR5") if r >= rules["min_ram_gb"]), None)
+    ssd = next((d for d in values(r"^(\d+) ?TB SSD") if d * 1000 >= rules["min_ssd_gb"]), None)
+    return {"GPU": (f"RTX {gpu}", rf"RTX\W{{0,3}}\s*{gpu}(?!\s*Ti)") if gpu else None,
+            "RAM": (f"{ram}GB RAM", rf"^{ram} ?GB (?:LP)?DDR5") if ram else None,
+            "SSD": (f"{ssd}TB SSD", rf"^{ssd} ?TB SSD") if ssd else None}
+
+
+def read_lenovo_cto(page, item: dict, floor: int, rules: dict) -> Result:
+    """Pick the cheapest parts that fit the rules in Lenovo's configurator and read the total. Never adds to cart."""
     res = Result(item["store"], item["title"], item["url"], "error")
     if reason := open_page(page, item["url"]):
         res.status, res.note = ("blocked" if "blocked" in reason else "error"), reason
         return res
+
+    def names():
+        """The label of every option on the page, and the ones now selected."""
+        found = re.findall(r'radio "((?:[^"\\]|\\.)*)"([^\n]*)', page.locator("body").aria_snapshot())
+        return [n for n, _ in found], [n for n, state in found if "[checked]" in state]
 
     def option(name):
         return page.get_by_role("radio", name=re.compile(name, re.I)).first
@@ -210,13 +245,21 @@ def read_lenovo_cto(page, item: dict, floor: int) -> Result:
             target.dispatch_event("click", timeout=5_000)
         page.wait_for_timeout(2500)
 
-    def accept_change():
-        """Lenovo swaps parts that no longer fit together. Accept only if the RTX 5060 stays."""
+    def accept_change(gpu=None):
+        """Lenovo swaps parts that no longer fit together. Accept only if the wanted GPU stays."""
         dialog = page.get_by_role("dialog").filter(has_text=re.compile("want to proceed", re.I))
         if dialog.count() and dialog.first.is_visible():
-            if re.search(r"Replaced With[^\n]*RTX.{0,3}\s*50[0-57-9]0", dialog.first.inner_text()):
+            swap = re.search(r"Replaced With[^\n]*RTX[^\n]*", dialog.first.inner_text())
+            if gpu and swap and not re.search(gpu, swap[0], re.I):
                 return
             click(dialog.first.get_by_role("button", name="Yes", exact=True))
+
+    def cpu():
+        """The selected processor, or the only one the page names. Returns (name, fits the rules)."""
+        for text in names()[1]:
+            if (found := specs.parse_cpu(specs.clean(text), rules))[0]:
+                return found
+        return specs.parse_cpu(specs.clean(body_text(page)), rules)
 
     def total():
         m = TOTAL.search(body_text(page))
@@ -225,14 +268,27 @@ def read_lenovo_cto(page, item: dict, floor: int) -> Result:
     page.get_by_role("radio").first.wait_for(timeout=45_000)
     page.wait_for_timeout(4000)
     accept_change()
-    for name in (r"RTX.{0,3}\s*5060", r"^16 ?GB DDR5", r"^1 ?TB SSD"):
-        if not option(name).count():
-            res.status, res.note = "unavailable", f"option not offered: {name}"
-            return res
-        accept_change()                      # this question can also appear late
+    if not cpu()[1]:                         # the default processor does not fit: try another one on offer
+        better = next((n for n in names()[0] if specs.parse_cpu(specs.clean(n), rules)[1]), None)
+        if better:
+            click(page.get_by_role("radio", name=better, exact=True).first)
+            accept_change()
+    chip, chip_ok = cpu()
+    if not chip_ok:
+        res.status, res.note = "unavailable", f"no processor that fits your rules (it has {chip or 'an unknown one'})"
+        return res
+
+    parts = cheapest_fit(names()[0], rules)
+    if missing := [part for part, choice in parts.items() if not choice]:
+        res.status, res.note = "unavailable", f"no {', '.join(missing)} that fits your rules"
+        return res
+    gpu = parts["GPU"][1]
+    res.title = f"{parts['GPU'][0]}, {chip}, {parts['RAM'][0]}, {parts['SSD'][0]} | {item['title']}"[:200]
+    for _, name in parts.values():
+        accept_change(gpu)                   # this question can also appear late
         if not checked(name):
             click(option(name))
-            accept_change()
+            accept_change(gpu)
 
     last = None
     for _ in range(20):                      # the total updates a few seconds after each click
@@ -241,7 +297,7 @@ def read_lenovo_cto(page, item: dict, floor: int) -> Result:
         if now and now == last:
             break
         last = now
-    if not all(checked(n) for n in (r"RTX.{0,3}\s*5060", r"^16 ?GB DDR5", r"^1 ?TB SSD")):
+    if not all(checked(name) for _, name in parts.values()) or not cpu()[1]:
         res.note = "could not select the exact configuration"
     elif last and last >= floor:
         res.status, res.price = "ok", last

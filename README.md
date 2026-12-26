@@ -5,7 +5,7 @@ Checks Indian shops every 2 hours for laptops that match exact specs, and emails
 **Current rules:** RTX 5050 or above, 16 GB+ RAM, 1 TB+ SSD, new only. Budget: ₹1,40,000 for an RTX 5050, ₹1,50,000 for an RTX 5060 or above.
 **CPU:** Intel Core 14th gen+, Core Ultra 7 255H/HX+, Ryzen 7 260+, Ryzen AI 7 350+, or Ryzen 7/9 HX (8000 series+). Ryzen 7 170 and 250 are rejected.
 
-Shops: Croma, Reliance Digital, Vijay Sales, Flipkart, Amazon, the HP and ASUS online stores, and Lenovo India's "Build Your PC" page.
+Shops: Croma, Reliance Digital, Vijay Sales, Flipkart, Amazon, the HP and ASUS online stores, and Lenovo India's "Build Your PC" pages for Legion laptops (Intel and AMD).
 
 ## How it works
 

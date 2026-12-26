@@ -93,8 +93,19 @@ listings:
   - {store: Reliance Digital, url: "https://www.reliancedigital.in/collection/gaming-laptops-above-125000"}
 
 # ---- Lenovo India "Build Your PC" ----
+# For each build the tracker picks the cheapest parts that fit the rules above.
 lenovo_cto:
-  - {store: Lenovo CTO, title: "Lenovo Legion 5 Gen 10 Ryzen 7 260 RTX 5060 16GB RAM 1TB SSD Wi-Fi 7",
-     url: "https://www.lenovo.com/in/en/configurator/cto/?bundleId=83M0CTO1WWIN2"}
+  - {store: Lenovo CTO, title: "Lenovo Legion 5 Gen 10 AMD", url: "https://www.lenovo.com/in/en/configurator/cto/?bundleId=83M0CTO1WWIN2"}
+  - {store: Lenovo CTO, title: "Lenovo Legion 5 Gen 10 AMD Ryzen AI", url: "https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F1CTO1WWIN2"}
+  - {store: Lenovo CTO, title: "Lenovo Legion 5i Gen 10 Intel", url: "https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F0CTO1WWIN2"}
+  - {store: Lenovo CTO, title: "Lenovo Legion Pro 5 Gen 10 AMD 83LT", url: "https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LTCTO1WWIN2"}
+  - {store: Lenovo CTO, title: "Lenovo Legion Pro 5 Gen 10 AMD 83F2", url: "https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F2CTO1WWIN1"}
+  - {store: Lenovo CTO, title: "Lenovo Legion Pro 5i Gen 10 Intel 83LU", url: "https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LUCTO1WWIN2"}
+  - {store: Lenovo CTO, title: "Lenovo Legion Pro 5i Gen 10 Intel 83F3 (1)", url: "https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F3CTO1WWIN1"}
+  - {store: Lenovo CTO, title: "Lenovo Legion Pro 5i Gen 10 Intel 83F3 (2)", url: "https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F3CTO1WWIN2"}
+
+# Also looks here for custom builds that are not in the list above.
+lenovo_pages:
+  - "https://www.lenovo.com/in/en/c/laptops/legion-laptops/"
 
 failure_warning_after: 12   # runs in a row; at one run every 2 hours this is about a day

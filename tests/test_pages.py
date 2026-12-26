@@ -87,7 +87,7 @@ def test_category_page_keeps_only_matching_laptops(page):
 def test_hp_store_cards(page):
     """HP keeps the specs in the card, not in the link, and prints the saving before the price."""
     def card(link, title, cpu, gpu, price, stock):
-        return (f"<li><a href='/in-en/shop/products/laptops/{link}'>{title}</a><p>{cpu}</p><p>16 GB RAM</p><p>1 TB SSD</p>"
+        return (f"<li><div><a href='/in-en/shop/products/laptops/{link}'>{title}</a><p>Up to ₹5000.00 Instant Bank Discount</p></div><p>{cpu}</p><p>16 GB RAM</p><p>1 TB SSD</p>"
                 f"<p>NVIDIA GeForce RTX {gpu} (8 GB)</p><p>Up to ₹10000.00 Instant Bank Discount</p><p>MRP</p><p>₹3,08,266.00</p>"
                 f"<p>SAVE</p><p>₹1,08,267.00</p><p>{price}</p><p>{stock}</p></li>")
     item = next(i for i in CFG["listings"] if i["store"] == "HP Store")
@@ -129,7 +129,7 @@ def test_cheap_find_is_checked_on_its_own_page(page):
     assert confirm(page, found[0], CFG, robots).status == "unavailable"
 
 
-LENOVO = """<h1>Build Your Legion 5</h1><div id=t>₹1,92,585 Incl. Shipping & all Taxes</div><button id=cart>Add to Cart</button>
+LENOVO = """<h1>Build Your Legion 5</h1><div role=radio aria-checked=true>AMD Ryzen™ 7 260 Processor (3.80 GHz up to 5.10 GHz)</div><div id=t>₹1,92,585 Incl. Shipping & all Taxes</div><button id=cart>Add to Cart</button>
 <div role=radio aria-checked=true>16 GB DDR5-5600MT/s (SODIMM)</div>
 <div role=radio aria-checked=false>32 GB DDR5-5600MT/s (SODIMM)</div>
 <div role=radio aria-checked=true id=a>512 GB SSD M.2 2242 PCIe Gen4 TLC</div>
@@ -147,7 +147,7 @@ b.onclick = () => { a.ariaChecked = 'false'; b.ariaChecked = 'true';
 def test_lenovo_waits_for_the_new_total(page):
     item = CFG["lenovo_cto"][0]
     serve(page, item["url"], LENOVO)
-    r = pages.read_lenovo_cto(page, item, FLOOR)
+    r = pages.read_lenovo_cto(page, item, FLOOR, CFG["rules"])
     assert (r.status, r.price) == ("ok", 203853), r.note
     assert page.title() != "CART"
 
@@ -158,7 +158,7 @@ def test_lenovo_works_under_a_banner(page, layer):
     banner = f"<div style='position:fixed;inset:0;z-index:{layer};background:#eee'>We use cookies</div>"
     serve(page, item["url"], LENOVO.replace("position:fixed;inset:0;background", "position:fixed;inset:0;z-index:9;background")
           + banner)
-    r = pages.read_lenovo_cto(page, item, FLOOR)
+    r = pages.read_lenovo_cto(page, item, FLOOR, CFG["rules"])
     assert (r.status, r.price) == ("ok", 203853), r.note
     assert page.title() != "CART"
 
@@ -173,5 +173,36 @@ def test_sold_out_page_shows_no_price(page):
 
 def test_lenovo_without_the_gpu(page):
     item = CFG["lenovo_cto"][0]
-    serve(page, item["url"], LENOVO.replace("5060", "5050"))
-    assert pages.read_lenovo_cto(page, item, FLOOR).status == "unavailable"
+    serve(page, item["url"], LENOVO.replace("5060", "4050").replace("5050", "4050"))
+    r = pages.read_lenovo_cto(page, item, FLOOR, CFG["rules"])
+    assert r.status == "unavailable" and "GPU" in r.note
+
+
+INTEL = """<h1>Build Your Legion Pro 5i</h1><b id=t>₹2,40,000 Incl. Shipping & all Taxes</b>
+<div role=radio class=c aria-checked=true>Intel® Core™ i7-13650HX Processor</div>
+<div role=radio class=c aria-checked=false>Intel® Core™ Ultra 7 255HX Processor (E-cores up to 4.50 GHz)</div>
+<div role=radio class=r aria-checked=true>32 GB DDR5-5600MT/s (SODIMM)</div>
+<div role=radio class=r aria-checked=false>24 GB DDR5-5600MT/s (SODIMM)</div>
+<div role=radio class=s aria-checked=true>512 GB SSD M.2 2242</div>
+<div role=radio class=s aria-checked=false>2 TB SSD M.2 2242</div>
+<div role=radio class=s aria-checked=false>1 TB SSD M.2 2242</div>
+<div role=radio class=g aria-checked=true>NVIDIA® GeForce RTX™ 5070 Ti Laptop GPU 12GB</div>
+<div role=radio class=g aria-checked=false>NVIDIA® GeForce RTX™ 5070 Laptop GPU 8GB</div>
+<script>document.querySelectorAll('[role=radio]').forEach(o => o.onclick = () => {
+  document.querySelectorAll('.' + o.className).forEach(x => x.ariaChecked = 'false'); o.ariaChecked = 'true';
+  t.textContent = '₹2,2' + document.querySelectorAll('[aria-checked=true]').length + ',000 Incl. Shipping & all Taxes' })</script>"""
+
+
+def test_lenovo_picks_the_cheapest_parts_that_fit(page):
+    item = CFG["lenovo_cto"][-1]
+    serve(page, item["url"], INTEL)
+    r = pages.read_lenovo_cto(page, item, FLOOR, CFG["rules"])
+    assert (r.status, r.price) == ("ok", 224000), r.note
+    assert r.title.startswith("RTX 5070, Core Ultra 7 255HX, 24GB RAM, 1TB SSD | Lenovo Legion Pro 5i")
+
+
+def test_lenovo_page_lists_new_builds(page):
+    url = CFG["lenovo_pages"][0]
+    serve(page, url, "<a href='/in/en/p/laptops/x/83m0cto1wwin2'>a</a><a href='/in/en/p/laptops/x/83zzcto1wwin1'>b</a><p>83LY0105IN</p>")
+    links, note = pages.find_lenovo_builds(page, url)
+    assert note == "" and [u.rsplit("=", 1)[1] for u in links] == ["83M0CTO1WWIN2", "83ZZCTO1WWIN1"]

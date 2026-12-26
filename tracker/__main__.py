@@ -41,15 +41,32 @@ def confirm(page, r: pages.Result, cfg: dict, robots) -> pages.Result:
     return own if own.status in ("ok", "unavailable") else r
 
 
+def add_lenovo_builds(context, cfg: dict, robots) -> list[dict]:
+    """The custom builds in config.yaml, plus any new ones named on Lenovo's own category pages."""
+    builds = list(cfg.get("lenovo_cto") or [])
+    for url in cfg.get("lenovo_pages") or []:
+        known, page = {b["url"].lower() for b in builds}, context.new_page()
+        try:
+            links, note = pages.find_lenovo_builds(page, url) if robots.allowed(url) else ([], "robots.txt does not allow it")
+        except Exception as e:
+            links, note = [], str(e).splitlines()[0][:160]
+        finally:
+            page.close()
+        new = [u for u in links if u.lower() not in known]
+        builds += [{"store": "Lenovo CTO", "title": f"Lenovo Legion {u.rsplit('=', 1)[1]}", "url": u} for u in new]
+        print(f"{'scanned':11} {'-':>11}  {'Lenovo CTO':17} {len(links)} custom build(s), {len(new)} new, on {url}  {note}")
+    return builds[:12]                       # keeps the whole run well inside its time limit
+
+
 def collect(cfg: dict, only: str, show: bool) -> list[pages.Result]:
     robots, results = pages.Robots(), []
-    jobs = [("product", i) for i in cfg.get("products") or []] + \
-           [("cto", i) for i in cfg.get("lenovo_cto") or []] + \
-           [("listing", i) for i in cfg.get("listings") or []]
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=not show)
         context = browser.new_context(locale="en-IN", timezone_id="Asia/Kolkata",
                                       viewport={"width": 1366, "height": 900})
+        jobs = [("product", i) for i in cfg.get("products") or []] + \
+               [("cto", i) for i in add_lenovo_builds(context, cfg, robots)] + \
+               [("listing", i) for i in cfg.get("listings") or []]
         for kind, item in jobs:
             if only and only.lower() not in f"{item['store']} {item.get('title', '')} {item.get('model', '')}".lower():
                 continue
@@ -61,7 +78,7 @@ def collect(cfg: dict, only: str, show: bool) -> list[pages.Result]:
                 elif kind == "product":
                     batch = [pages.read_product(page, item, cfg["min_price"])]
                 elif kind == "cto":
-                    batch = [pages.read_lenovo_cto(page, item, cfg["min_price"])]
+                    batch = [pages.read_lenovo_cto(page, item, cfg["min_price"], cfg["rules"])]
                 else:
                     batch, note = pages.read_listing(page, item, cfg["rules"], cfg["min_price"])
                     if note:
