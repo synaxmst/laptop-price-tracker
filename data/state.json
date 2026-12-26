@@ -1,11 +1,18 @@
 {
- "alerted": {},
+ "alerted": {
+  "Flipkart|itm4258682d8b436": {
+   "level": "close",
+   "price": 140990
+  }
+ },
  "failures": {
-  "Croma|316160": 4,
-  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 4,
-  "Reliance Digital|9263265": 4,
-  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 4,
-  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 4
+  "Amazon|B0FY33Z1YB": 1,
+  "Amazon|B0G3VCGXH6": 1,
+  "Croma|316160": 5,
+  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 5,
+  "Reliance Digital|9263265": 5,
+  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 5,
+  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 5
  },
  "last_seen": {
   "Amazon|B0FY33Z1YB": [
@@ -16,19 +23,91 @@
    186490,
    "ok"
   ],
+  "Flipkart|itm08bbf58218363": [
+   150316,
+   "ok"
+  ],
   "Flipkart|itm0eff8c6ef94a7": [
    179990,
+   "ok"
+  ],
+  "Flipkart|itm111d032f1afb1": [
+   324999,
    "ok"
   ],
   "Flipkart|itm397e9698a1fa7": [
    null,
    "unavailable"
   ],
+  "Flipkart|itm3a446b6477fd2": [
+   null,
+   "unavailable"
+  ],
+  "Flipkart|itm4258682d8b436": [
+   140990,
+   "ok"
+  ],
+  "Flipkart|itm45464a7ec8250": [
+   null,
+   "unavailable"
+  ],
+  "Flipkart|itm4a94b60efda9c": [
+   269990,
+   "ok"
+  ],
+  "Flipkart|itm59838fd89d02e": [
+   157806,
+   "ok"
+  ],
+  "Flipkart|itm6438f9a1e531a": [
+   236990,
+   "ok"
+  ],
+  "Flipkart|itm7485ce6c208d0": [
+   502096,
+   "ok"
+  ],
   "Flipkart|itm941aa64dad2a5": [
    198000,
    "ok"
   ],
+  "Flipkart|itma462b2a58a46a": [
+   223890,
+   "ok"
+  ],
+  "Flipkart|itma78eb4b7b4454": [
+   null,
+   "unavailable"
+  ],
   "Flipkart|itmabdfb2dd5fa1e": [
+   null,
+   "unavailable"
+  ],
+  "Flipkart|itmae2e498411181": [
+   359517,
+   "ok"
+  ],
+  "Flipkart|itmb8efdf6b1c10a": [
+   224990,
+   "ok"
+  ],
+  "Flipkart|itmc6d30f6de45a2": [
+   null,
+   "unavailable"
+  ],
+  "Flipkart|itmd10a177add390": [
+   209990,
+   "ok"
+  ],
+  "Flipkart|itmd2dc4dc2b2cd4": [
+   167802,
+   "ok"
+  ],
+  "Flipkart|itmde630859152d4": [
+   201990,
+   "ok"
+  ],
+  "Flipkart|itme140bc7778f30": [
    null,
    "unavailable"
   ],
@@ -40,9 +119,17 @@
    null,
    "unavailable"
   ],
+  "Vijay Sales|248746": [
+   null,
+   "unavailable"
+  ],
   "Vijay Sales|258691": [
    null,
    "unavailable"
+  ],
+  "Vijay Sales|260044": [
+   224990,
+   "ok"
   ]
  }
 }
