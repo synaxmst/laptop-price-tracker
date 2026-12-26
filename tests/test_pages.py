@@ -119,6 +119,14 @@ def test_hp_store_specs_with_no_space_between_them(page):
     assert found[0].title.startswith("RTX 5060, Ryzen 9 9955HX, 16GB RAM, 1TB SSD")
 
 
+def test_amazon_page_with_a_second_hidden_heading(page):
+    item = next(i for i in CFG["products"] if i["store"] == "Amazon")
+    serve(page, item["url"], f"<h1 style='display:none'>Buying options</h1><p>Sponsored ₹99,990</p><h1>Laptop {item['model']},\n  16GB  RAM, 1TB SSD</h1>"
+                             "<p>-20% ₹1,49,990 M.R.P.: ₹1,87,000</p><p>In stock</p><button>Add to Cart</button>")
+    r = pages.read_product(page, item, FLOOR, wait_s=4)
+    assert (r.status, r.price) == ("ok", 149990), r.note
+
+
 def test_amazon_says_why_there_is_no_price(page):
     item = next(i for i in CFG["products"] if i["store"] == "Amazon")
     serve(page, item["url"], f"<h1>Lenovo Legion 5</h1><p>{item['model']}</p><p>This item cannot be shipped to your location.</p>")
