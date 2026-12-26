@@ -1,0 +1,241 @@
+"""Open shop pages in a real browser and read them. Read-only: no logins, carts or CAPTCHA solving."""
+import json
+import re
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
+from urllib.parse import urljoin, urlsplit
+
+from playwright.sync_api import TimeoutError as PlaywrightTimeout
+from protego import Protego
+
+from . import prices, specs
+
+
+@dataclass
+class Result:
+    store: str
+    title: str
+    url: str
+    status: str              # ok | unavailable | blocked | robots | error | mismatch
+    price: int | None = None
+    note: str = ""
+
+    @property
+    def key(self) -> str:
+        return f"{self.store}|{prices.product_id(self.url) or self.url}"
+
+
+class Robots:
+    """Respect each shop's robots.txt, including wildcard rules."""
+
+    def __init__(self):
+        self.cache = {}
+
+    def allowed(self, url: str) -> bool:
+        parts = urlsplit(url)
+        root = f"{parts.scheme}://{parts.netloc}"
+        if root not in self.cache:
+            self.cache[root] = self._load(root)
+        rules = self.cache[root]
+        return rules if isinstance(rules, bool) else rules.can_fetch(url, "laptop-price-tracker")
+
+    @staticmethod
+    def _load(root: str):
+        req = urllib.request.Request(root + "/robots.txt", headers={"User-Agent": "laptop-price-tracker"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return Protego.parse(r.read(500_000).decode("utf-8", "replace"))
+        except urllib.error.HTTPError as e:
+            return e.code < 500          # RFC 9309: 4xx means no rules, 5xx means stay away
+        except OSError:
+            return False
+
+
+def open_page(page, url: str) -> str:
+    """Returns '' when loaded, otherwise the reason it was not."""
+    response = page.goto(url, wait_until="domcontentloaded", timeout=60_000)
+    code = response.status if response else 0
+    if code in (401, 403, 429, 503):
+        return f"blocked (HTTP {code})"
+    if code >= 400:
+        return f"HTTP {code}"
+    return ""
+
+
+def body_text(page) -> str:
+    try:
+        return page.inner_text("body", timeout=5_000)
+    except Exception:
+        return ""
+
+
+def structured_data(page) -> dict:
+    """Name, price and stock from the page's schema.org Product data, if it has any."""
+    for raw in page.eval_on_selector_all('script[type="application/ld+json"]', "els => els.map(e => e.textContent)"):
+        try:
+            stack = [json.loads(raw)]
+        except ValueError:
+            continue
+        while stack:
+            node = stack.pop()
+            if isinstance(node, list):
+                stack.extend(node)
+            elif isinstance(node, dict):
+                if "Product" in str(node.get("@type", "")):
+                    offer = node.get("offers") or {}
+                    offer = offer[0] if isinstance(offer, list) and offer else offer
+                    offer = offer if isinstance(offer, dict) else {}
+                    return {"name": str(node.get("name", "")), "stock": str(offer.get("availability", ""))}
+                stack.extend(v for v in node.values() if isinstance(v, (dict, list)))
+    return {}
+
+
+def read_product(page, item: dict, floor: int, wait_s: int = 20) -> Result:
+    res = Result(item["store"], item["title"], item["url"], "error")
+    if reason := open_page(page, item["url"]):
+        res.status, res.note = ("blocked" if "blocked" in reason else "error"), reason
+        return res
+
+    text = region = ""
+    price, last = None, None
+    deadline = time.time() + wait_s
+    while time.time() < deadline:            # shops fill the price in with JavaScript
+        text = body_text(page)
+        heading = " ".join(page.locator("h1").all_inner_texts()).strip()
+        start = text.find(heading[:60]) if heading else -1
+        region = text[start:start + 3000] if start >= 0 else ""
+        price = prices.selling_price(region, floor)
+        if (price and price == last) or (not price and prices.UNAVAILABLE.search(region)):
+            break                            # same price twice in a row: the page has settled
+        last = price
+        page.wait_for_timeout(1000)
+
+    data = structured_data(page)
+    names = " ".join([page.title(), heading, data.get("name", "")])
+    wanted = prices.product_id(item["url"])
+    if len(text) < 3000 and prices.BLOCKED.search(names + " " + text):
+        res.status, res.note = "blocked", "the shop asked for a human check"
+    elif wanted and wanted not in page.url:
+        res.status, res.note = "unavailable", "redirected to another page, usually because it is out of stock"
+    elif not region:
+        res.note = "the product did not load"
+    elif prices.squash(item.get("model", "")) not in prices.squash(names + " " + text):
+        res.status, res.note = "mismatch", f"model {item['model']} is not on the page"
+    elif prices.UNAVAILABLE.search(region[:1500]) or "outofstock" in data.get("stock", "").lower():
+        res.status = "unavailable"           # no price: sold-out pages show other laptops' prices
+    elif price:
+        res.status, res.price = "ok", price
+    else:
+        res.note = "no price found"
+    return res
+
+
+# For every product link, climb to the smallest box that also shows a price.
+CARDS_JS = """() => {
+  const isProduct = h => /\\/p\\/|\\/product\\/|\\/dp\\//.test(h);
+  const seen = new Map();
+  for (const a of document.querySelectorAll('a[href]')) {
+    if (!isProduct(a.href)) continue;
+    const href = a.href.split(/[?#]/)[0];
+    let box = a;
+    for (let i = 0; i < 9 && box && !/₹\\s*\\d/.test(box.innerText || ''); i++) box = box.parentElement;
+    if (!box || !/₹\\s*\\d/.test(box.innerText || '')) continue;
+    const links = new Set([...box.querySelectorAll('a[href]')].map(x => x.href.split(/[?#]/)[0]).filter(isProduct));
+    if (box !== a && links.size > 1) continue;
+    if (!seen.has(href)) seen.set(href, box.innerText);
+  }
+  return [...seen].map(([href, text]) => ({href, text}));
+}"""
+
+
+def read_listing(page, item: dict, rules: dict, floor: int) -> tuple[list[Result], str]:
+    """Matching laptops on a category page, and an error note ('' when it worked)."""
+    if reason := open_page(page, item["url"]):
+        return [], reason
+    for _ in range(6):                       # load more cards by scrolling
+        page.wait_for_timeout(1500)
+        page.mouse.wheel(0, 4000)
+    cards = page.evaluate(CARDS_JS)
+    if not cards:
+        text = body_text(page)
+        return [], "blocked (human check)" if prices.BLOCKED.search(text) else "no laptops found on the page"
+    found = []
+    for card in cards:
+        path = urlsplit(urljoin(item["url"], card["href"])).path
+        slug = max(path.split("/"), key=len)
+        title = specs.match_card(card["text"], slug, rules)
+        if not title:
+            continue
+        price = prices.selling_price(card["text"], floor)
+        out = prices.UNAVAILABLE.search(card["text"])
+        found.append(Result(item["store"], title, urljoin(item["url"], card["href"]),
+                            "unavailable" if out else "ok" if price else "error",
+                            None if out else price, "found on a category page"))
+    return found, ""
+
+
+TOTAL = re.compile(r"₹\s*([\d,]{6,})\s*Incl\.?\s*Shipping", re.I)
+
+
+def read_lenovo_cto(page, item: dict, floor: int) -> Result:
+    """Pick RTX 5060, 16 GB and 1 TB in Lenovo's configurator and read the total. Never adds to cart."""
+    res = Result(item["store"], item["title"], item["url"], "error")
+    if reason := open_page(page, item["url"]):
+        res.status, res.note = ("blocked" if "blocked" in reason else "error"), reason
+        return res
+
+    def option(name):
+        return page.get_by_role("radio", name=re.compile(name, re.I)).first
+
+    def checked(name):
+        box = option(name)
+        return box.count() > 0 and (box.get_attribute("aria-checked") == "true" or box.is_checked())
+
+    def click(target):
+        """A cookie or offer banner can cover the page, so fall back to clicking the element directly."""
+        try:
+            target.click(timeout=5_000)
+        except PlaywrightTimeout:
+            target.dispatch_event("click", timeout=5_000)
+        page.wait_for_timeout(2500)
+
+    def accept_change():
+        """Lenovo swaps parts that no longer fit together. Accept only if the RTX 5060 stays."""
+        dialog = page.get_by_role("dialog").filter(has_text=re.compile("want to proceed", re.I))
+        if dialog.count() and dialog.first.is_visible():
+            if re.search(r"Replaced With[^\n]*RTX.{0,3}\s*50[0-57-9]0", dialog.first.inner_text()):
+                return
+            click(dialog.first.get_by_role("button", name="Yes", exact=True))
+
+    def total():
+        m = TOTAL.search(body_text(page))
+        return int(m[1].replace(",", "")) if m else None
+
+    page.get_by_role("radio").first.wait_for(timeout=45_000)
+    page.wait_for_timeout(4000)
+    accept_change()
+    for name in (r"RTX.{0,3}\s*5060", r"^16 ?GB DDR5", r"^1 ?TB SSD"):
+        if not option(name).count():
+            res.status, res.note = "unavailable", f"option not offered: {name}"
+            return res
+        accept_change()                      # this question can also appear late
+        if not checked(name):
+            click(option(name))
+            accept_change()
+
+    last = None
+    for _ in range(20):                      # the total updates a few seconds after each click
+        page.wait_for_timeout(1500)
+        now = total() if "One moment please" not in body_text(page) else None
+        if now and now == last:
+            break
+        last = now
+    if not all(checked(n) for n in (r"RTX.{0,3}\s*5060", r"^16 ?GB DDR5", r"^1 ?TB SSD")):
+        res.note = "could not select the exact configuration"
+    elif last and last >= floor:
+        res.status, res.price = "ok", last
+    else:
+        res.note = "no total found"
+    return res
