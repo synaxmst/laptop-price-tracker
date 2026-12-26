@@ -139,7 +139,8 @@ def read_product(page, item: dict, floor: int, wait_s: int = 20) -> Result:
     return res
 
 
-# For every product link, climb to the smallest box that also shows a price.
+# For every product link, climb to the smallest box with a price, then on to the edge of that laptop's card:
+# HP shows a bank offer in rupees before the specs and the real price.
 CARDS_JS = """() => {
   const isProduct = h => /\\/p\\/|\\/product\\/|\\/products\\/laptops\\/|\\/dp\\//.test(h);
   const seen = new Map();
@@ -149,8 +150,9 @@ CARDS_JS = """() => {
     let box = a;
     for (let i = 0; i < 9 && box && !/₹\\s*\\d/.test(box.innerText || ''); i++) box = box.parentElement;
     if (!box || !/₹\\s*\\d/.test(box.innerText || '')) continue;
-    const links = new Set([...box.querySelectorAll('a[href]')].map(x => x.href.split(/[?#]/)[0]).filter(isProduct));
-    if (box !== a && links.size > 1) continue;
+    const count = b => new Set([...b.querySelectorAll('a[href]')].map(x => x.href.split(/[?#]/)[0]).filter(isProduct)).size;
+    if (box !== a && count(box) > 1) continue;
+    for (let up = box.parentElement; up && count(up) <= 1 && (up.innerText || '').length < 2500; up = up.parentElement) box = up;
     if (!seen.has(href)) seen.set(href, box.innerText);
   }
   return [...seen].map(([href, text]) => ({href, text}));
