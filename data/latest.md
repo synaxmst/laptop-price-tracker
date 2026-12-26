@@ -1,12 +1,11 @@
 # Latest prices
 
-Checked 2026-12-27 01:34 IST
+Checked 2026-12-27 02:20 IST
 
 | Price | Store | Laptop | Status |
 |---|---|---|---|
 | ₹1,34,500 | Flipkart | [HP Victus 15 Ryzen 7 260 RTX 5050 16GB RAM 1TB SSD](https://www.flipkart.com/hp-victus-ai-amd-ryzen-7-octa-core-260-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-15-fb3102ax-gaming-laptop/p/itm4258682d8b436) | ok |
 | ₹1,50,316 | Flipkart | [RTX 5050, Ryzen 7 260, 24GB RAM, 1TB SSD / hp victus ai amd ryzen 7 octa core 260 24 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx 5050 15 fb3185ax ](https://www.flipkart.com/hp-victus-ai-amd-ryzen-7-octa-core-260-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-15-fb3185ax-gaming-laptop/p/itm08bbf58218363) | ok |
-| ₹1,57,806 | Flipkart | [RTX 5050, Core i5-14450HX, 16GB RAM, 1TB SSD / acer nitro 5 intel core i5 14th gen 14450hx 16 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx 5050 an516 7](https://www.flipkart.com/acer-nitro-5-intel-core-i5-14th-gen-14450hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-an516-74g1-gaming-laptop/p/itm59838fd89d02e) | ok |
 | ₹1,67,802 | Flipkart | [RTX 5050, Core i7-14650HX, 16GB RAM, 1TB SSD / acer nitro 5 intel core i7 14th gen 14650hx 16 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx 5050 an516 7](https://www.flipkart.com/acer-nitro-5-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-an516-74g1-gaming-laptop/p/itmd2dc4dc2b2cd4) | ok |
 | ₹1,76,499 | Flipkart | [HP Omen 16 Core Ultra 7 255H RTX 5050 24GB RAM 1TB SSD](https://www.flipkart.com/hp-omen-16-intel-core-ultra-7-255-h-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-16-am0240tx-gaming-laptop/p/itma78eb4b7b4454) | ok |
 | ₹1,79,990 | Flipkart | [HP HyperX Omen 15 i7-14650HX RTX 5060 24GB RAM 1TB SSD](https://www.flipkart.com/hp-hyperx-omen-intel-core-i7-14th-gen-14650-hx-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-15ga0005tx-gaming-laptop/p/itm0eff8c6ef94a7) | ok |
