@@ -1,14 +1,14 @@
 # Latest prices
 
-Checked 2026-12-26 11:46 IST
+Checked 2026-12-26 12:23 IST
 
 | Price | Store | Laptop | Status |
 |---|---|---|---|
 | ₹1,40,990 | Flipkart | [HP Victus 15 Ryzen 7 260 RTX 5050 16GB RAM 1TB SSD](https://www.flipkart.com/hp-victus-ai-amd-ryzen-7-octa-core-260-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-15-fb3102ax-gaming-laptop/p/itm4258682d8b436) | ok |
 | ₹1,50,316 | Flipkart | [RTX 5050, Ryzen 7 260, 24GB RAM, 1TB SSD / hp victus ai amd ryzen 7 octa core 260 24 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx 5050 15 fb3185ax ](https://www.flipkart.com/hp-victus-ai-amd-ryzen-7-octa-core-260-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-15-fb3185ax-gaming-laptop/p/itm08bbf58218363) | ok |
+| ₹1,54,990 | Amazon | [HP Omen 16 Core Ultra 7 255H RTX 5050 24GB RAM 1TB SSD](https://www.amazon.in/HP-Upgradeable-Response-Office24-am0240tx/dp/B0G3VCGXH6) | ok |
 | ₹1,57,806 | Flipkart | [RTX 5050, Core i5-14450HX, 16GB RAM, 1TB SSD / acer nitro 5 intel core i5 14th gen 14450hx 16 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx 5050 an516 7](https://www.flipkart.com/acer-nitro-5-intel-core-i5-14th-gen-14450hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-an516-74g1-gaming-laptop/p/itm59838fd89d02e) | ok |
 | ₹1,67,802 | Flipkart | [RTX 5050, Core i7-14650HX, 16GB RAM, 1TB SSD / acer nitro 5 intel core i7 14th gen 14650hx 16 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx 5050 an516 7](https://www.flipkart.com/acer-nitro-5-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-an516-74g1-gaming-laptop/p/itmd2dc4dc2b2cd4) | ok |
-| ₹1,79,790 | Amazon | [Lenovo Legion 5 Ryzen 7 260 RTX 5060 16GB RAM 1TB SSD](https://www.amazon.in/Lenovo-Legion-Windows-83M00074IN-Powered/dp/B0FY33Z1YB) | ok |
 | ₹1,79,990 | Flipkart | [HP HyperX Omen 15 i7-14650HX RTX 5060 24GB RAM 1TB SSD](https://www.flipkart.com/hp-hyperx-omen-intel-core-i7-14th-gen-14650-hx-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-15ga0005tx-gaming-laptop/p/itm0eff8c6ef94a7) | ok |
 | ₹1,86,490 | Flipkart | [Lenovo Legion 5 Ryzen 7 260 RTX 5060 16GB RAM 1TB SSD](https://www.flipkart.com/lenovo-legion-5-2025-amd-ryzen-7-octa-core-260-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-165-hz-15ahp10-gaming-laptop/p/itm07fa55fee8239) | ok |
 | ₹1,98,000 | Flipkart | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.flipkart.com/asus-tuf-gaming-f16-2025-office-2024-m365-basic-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-165-hz-fx608jmr-rv049ws-laptop/p/itm941aa64dad2a5) | ok |
@@ -36,6 +36,7 @@ Checked 2026-12-26 11:46 IST
 | - | Croma | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.croma.com/asus-tuf-f16-fx608jmr-rv049ws-intel-core-i7-14th-generation-gaming-laptop-16gb-1tb-ssd-windows-11-home-8gb-graphics-16-inch-165-hz-full-hd-ips-display-nvidia-geforce-rtx-5060-ms-office-home-2024-jaeger-gray-2-20-kg-/p/316160) | blocked |
 | - | Reliance Digital | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.reliancedigital.in/product/asus-tuf-f16-fx608jmr-rv049ws-gaming-laptop-intel-core-i7-14650hx16-gb1-tb-ssd8-gb-nvidia-geforce-rtx-5060-laptop-gpuwindows-11-homemicrosoft-office-2024wuxga-4064-cm-16-inch-jaeger-gray-mbp1vw-9263265) | blocked |
 | - | Vijay Sales | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.vijaysales.com/p/240724/asus-tuf-f16-gaming-laptop-intel-core-i7-16gb-ddr5-ram-1tb-ssd-16-inch-40-64-cm-fhd-display-nvidia-rtx-5060-8gb-graphics-windows-11-ms-office-fx608jmr-rv049ws) | unavailable |
+| - | Amazon | [Lenovo Legion 5 Ryzen 7 260 RTX 5060 16GB RAM 1TB SSD](https://www.amazon.in/Lenovo-Legion-Windows-83M00074IN-Powered/dp/B0FY33Z1YB) | error |
 | - | Flipkart | [HP Omen Slim 16 Core Ultra 7 255H RTX 5060 24GB RAM 1TB SSD](https://www.flipkart.com/hp-omen-slim-intel-core-ultra-7-255h-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-16-an0015tx-gaming-laptop/p/itmabdfb2dd5fa1e) | unavailable |
 | - | Flipkart | [HP Omen 16 i7-14650HX RTX 5060 24GB RAM 1TB SSD](https://www.flipkart.com/hp-omen-intel-core-i7-14th-gen-14650hx-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-16-am0239tx-gaming-laptop/p/itm397e9698a1fa7) | unavailable |
 | - | Vijay Sales | [HP HyperX Omen 15 i7-14650HX RTX 5060 24GB RAM 1TB SSD](https://www.vijaysales.com/p/258691/hp-hyperx-omen-gaming-laptop-14th-gen-intel-core-i7-24gb-ram-1tb-ssd-15-3-inch-38-86-cm-diagonal-2-5k-display-8gb-nvidia-geforce-rtx-5060-graphics-windows-11-15-ga0005tx) | unavailable |
@@ -47,7 +48,6 @@ Checked 2026-12-26 11:46 IST
 | - | Flipkart | [Lenovo Legion 5 Ryzen 7 260 RTX 5050 16GB RAM 1TB SSD](https://www.flipkart.com/lenovo-legion-5-2025-amd-ryzen-7-octa-core-260-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-165-hz-15ahp10-gaming-laptop/p/itm3a446b6477fd2) | unavailable |
 | - | Flipkart | [HP Omen 16 i7-14650HX RTX 5050 24GB RAM 1TB SSD](https://www.flipkart.com/hp-omen-intel-core-i7-14th-gen-14650hx-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-16-am0241tx-gaming-laptop/p/itm45464a7ec8250) | unavailable |
 | - | Flipkart | [HP Omen 16 Core Ultra 7 255H RTX 5050 24GB RAM 1TB SSD](https://www.flipkart.com/hp-omen-16-intel-core-ultra-7-255-h-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-16-am0240tx-gaming-laptop/p/itma78eb4b7b4454) | unavailable |
-| - | Amazon | [HP Omen 16 Core Ultra 7 255H RTX 5050 24GB RAM 1TB SSD](https://www.amazon.in/HP-Upgradeable-Response-Office24-am0240tx/dp/B0G3VCGXH6) | error |
 | - | Lenovo CTO | [Lenovo Legion Pro 5i Gen 10 Intel 83LU](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LUCTO1WWIN2) | unavailable |
 | - | HP Store | [RTX 5070, Core i9-14900HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0201tx dw8k9pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0201tx-dw8k9pa-acj) | unavailable |
 | - | HP Store | [RTX 5060, Core i7-14650HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0076tx bl2d8pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0076tx-bl2d8pa-acj) | unavailable |
