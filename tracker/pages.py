@@ -78,6 +78,15 @@ def glimpse(text: str) -> str:
     return " ".join((hint[0] if hint else text).split())[:150] or "empty page"
 
 
+def find_heading(text: str, headings: list[str]) -> int:
+    """Where the product's name starts in the page text, or -1. A page can have other headings too, some
+    of them hidden (Amazon: "Buying options"), so the longest one that is really on show is used."""
+    for h in sorted(headings, key=len, reverse=True):
+        if m := re.search(r"\s+".join(re.escape(w) for w in h.split()[:10]), text):
+            return m.start()
+    return -1
+
+
 def structured_data(page) -> dict:
     """Name, price and stock from the page's schema.org Product data, if it has any."""
     for raw in page.eval_on_selector_all('script[type="application/ld+json"]', "els => els.map(e => e.textContent)"):
@@ -110,8 +119,9 @@ def read_product(page, item: dict, floor: int, wait_s: int = 20) -> Result:
     deadline = time.time() + wait_s
     while time.time() < deadline:            # shops fill the price in with JavaScript
         text = body_text(page)
-        heading = " ".join(page.locator("h1").all_inner_texts()).strip()
-        start = text.find(heading[:60]) if heading else -1
+        headings = [h.strip() for h in page.locator("h1").all_inner_texts() if h.strip()]
+        heading = " ".join(headings)
+        start = find_heading(text, headings)
         region = text[start:start + 3000] if start >= 0 else ""
         price = prices.selling_price(region, floor)
         if (price and price == last) or (not price and prices.UNAVAILABLE.search(region)):
@@ -127,7 +137,7 @@ def read_product(page, item: dict, floor: int, wait_s: int = 20) -> Result:
     elif wanted and wanted not in page.url:
         res.status, res.note = "unavailable", "redirected to another page, usually because it is out of stock"
     elif not region:
-        res.note = f"the product did not load: {glimpse(text)}"
+        res.note = f"the product did not load: {glimpse(text)} (headings: {glimpse(' / '.join(headings) or 'none')})"
     elif prices.squash(item.get("model", "")) not in prices.squash(names + " " + text):
         res.status, res.note = "mismatch", f"model {item['model']} is not on the page"
     elif prices.UNAVAILABLE.search(region[:1500]) or "outofstock" in data.get("stock", "").lower():
