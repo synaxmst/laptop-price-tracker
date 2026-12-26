@@ -6,16 +6,15 @@
   }
  },
  "failures": {
-  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws": 26,
-  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws": 26,
-  "Amazon|B0FY33Z1YB": 8,
-  "Amazon|B0G3VCGXH6": 8,
-  "Croma|316160": 31,
-  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 31,
+  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws": 27,
+  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws": 27,
+  "Amazon|B0FY33Z1YB": 9,
+  "Croma|316160": 32,
+  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 32,
   "Flipkart|https://www.flipkart.com/gaming/gaming-laptops/pr?sid=4rr%2Ctz1": 3,
-  "Reliance Digital|9263265": 31,
-  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 31,
-  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 31
+  "Reliance Digital|9263265": 32,
+  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 32,
+  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 32
  },
  "last_seen": {
   "Amazon|B0FY33Z1YB": [
@@ -27,7 +26,7 @@
    "ok"
   ],
   "Flipkart|itm07fa55fee8239": [
-   186490,
+   199998,
    "ok"
   ],
   "Flipkart|itm08bbf58218363": [
