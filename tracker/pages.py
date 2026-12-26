@@ -153,9 +153,16 @@ CARDS_JS = """() => {
     const count = b => new Set([...b.querySelectorAll('a[href]')].map(x => x.href.split(/[?#]/)[0]).filter(isProduct)).size;
     if (box !== a && count(box) > 1) continue;
     for (let up = box.parentElement; up && count(up) <= 1 && (up.innerText || '').length < 2500; up = up.parentElement) box = up;
-    if (!seen.has(href)) seen.set(href, box.innerText);
+    if (!seen.has(href)) seen.set(href, box);
   }
-  return [...seen].map(([href, text]) => ({href, text}));
+  // HP puts specs side by side with nothing between them ("9955HX16 GB RAM1 TB SSD"), so also give the
+  // visible pieces of text with spaces between them.
+  const spaced = box => {
+    const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), out = [];
+    for (let n; n = walk.nextNode();) if (n.parentElement.innerText && n.parentElement.checkVisibility()) out.push(n.data.trim());
+    return out.filter(Boolean).join(' ');
+  };
+  return [...seen].map(([href, box]) => ({href, text: box.innerText, spaced: spaced(box)}));
 }"""
 
 
@@ -174,7 +181,7 @@ def read_listing(page, item: dict, rules: dict, floor: int) -> tuple[list[Result
     for card in cards:
         path = urlsplit(urljoin(item["url"], card["href"])).path
         slug = max(path.split("/"), key=len)
-        title = specs.match_card(card["text"], slug, rules)
+        title = specs.match_card(card["text"], slug, rules) or specs.match_card(card["spaced"], slug, rules)
         if not title:
             continue
         price = prices.selling_price(card["text"], floor)
@@ -183,7 +190,7 @@ def read_listing(page, item: dict, rules: dict, floor: int) -> tuple[list[Result
                             "unavailable" if out else "ok" if price else "error",
                             None if out else price, "found on a category page"))
     if not found:                            # shows in the log whether the cards were read properly
-        sample = max(cards, key=lambda c: len(c["text"]))["text"]
+        sample = max(cards, key=lambda c: len(c["spaced"]))["spaced"]
         print(f"{'':11} {'':>11}  {len(cards)} laptop(s) seen, for example: {glimpse(sample)} ({', '.join(specs.problems(sample, rules))})")
     return found, ""
 
