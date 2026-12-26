@@ -2,7 +2,9 @@ name: Check prices
 
 on:
   schedule:
-    - cron: "7,52 */3 * * *"     # these three lines together: every 45 minutes
+    # GitHub skips many of these, so next-check.yml is the main timer.
+    # These only restart it if it ever stops.
+    - cron: "7,52 */3 * * *"
     - cron: "37 1-22/3 * * *"
     - cron: "22 2-23/3 * * *"
   workflow_dispatch:
@@ -11,8 +13,13 @@ on:
         description: Only send a test alert
         type: boolean
         default: false
+      timer:
+        description: Leave this off (the timer uses it)
+        type: boolean
+        default: false
 
 permissions:
+  actions: write             # to start the timer for the next check
   contents: write            # to save the price history
   issues: write              # to send alerts
 
@@ -31,22 +38,33 @@ jobs:
       EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
       EMAIL_TO: ${{ secrets.EMAIL_TO }}
     steps:
+      - name: Was there a check in the last 33 minutes?
+        id: gate
+        if: ${{ github.event_name == 'schedule' || inputs.timer }}
+        run: |
+          last=$(curl -fsS -H "Authorization: Bearer $GITHUB_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/commits?path=data&per_page=1" | jq -r '.[0].commit.committer.date') || last=""
+          age=$(( ( $(date +%s) - $(date -d "${last:-1970-01-01}" +%s || echo 0) ) / 60 ))
+          echo "Last check was saved $age minutes ago"
+          if [ "$age" -lt 33 ]; then echo "skip=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v7
+        if: ${{ steps.gate.outputs.skip != 'yes' }}
       - uses: actions/setup-python@v7
+        if: ${{ steps.gate.outputs.skip != 'yes' }}
         with:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
+        if: ${{ steps.gate.outputs.skip != 'yes' }}
       - name: Send a test alert
         if: ${{ inputs.test_alert }}
         run: python -m tracker --test-alert
-      - if: ${{ !inputs.test_alert }}
+      - if: ${{ !inputs.test_alert && steps.gate.outputs.skip != 'yes' }}
         run: playwright install --with-deps chromium
       - name: Check prices
-        if: ${{ !inputs.test_alert }}
+        if: ${{ !inputs.test_alert && steps.gate.outputs.skip != 'yes' }}
         run: python -m tracker
       - name: Save price history
-        if: ${{ !cancelled() && !inputs.test_alert }}
+        if: ${{ !cancelled() && !inputs.test_alert && steps.gate.outputs.skip != 'yes' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,3 +72,6 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Update prices"
           git pull --rebase && git push
+      - name: Start the timer for the next check
+        if: ${{ !cancelled() && !inputs.test_alert && steps.gate.outputs.skip != 'yes' }}
+        run: gh workflow run next-check.yml --repo "$GITHUB_REPOSITORY" --ref main

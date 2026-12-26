@@ -1,0 +1,26 @@
+name: Timer for the next check
+
+# Every price check starts this. It waits 38 minutes, then starts the next price check, so checks
+# begin about 45 minutes apart. The wait is the "Wait timer" of the environment called "timer"
+# (Settings > Environments). It uses no computer time while it waits.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:                 # a newer check replaces the older timer, so there is only ever one
+  group: next-check
+  cancel-in-progress: true
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: timer
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      # "timer=true" makes the check stop if the last one was under 33 minutes ago. So if the wait
+      # is ever missing, the chain stops instead of checking the shops non-stop.
+      - run: gh workflow run track.yml --repo "$GITHUB_REPOSITORY" --ref main -f timer=true
