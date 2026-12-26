@@ -150,6 +150,16 @@ def test_other_laptops_on_the_page_are_not_read(page):
     assert pages.read_product(page, item, FLOOR, wait_s=3).status == "error"
 
 
+def test_amazon_without_a_main_seller(page):
+    """Copied from the live Legion page: no price of its own, only "See All Buying Options" and another
+    laptop's price further down, which was read as this laptop's price until 26 Dec 2026."""
+    item = next(i for i in CFG["products"] if i["store"] == "Amazon")
+    serve(page, item["url"], f"<a href='/x'>See All Buying Options</a><h1>Lenovo Legion 5 {item['model']}</h1><p>1 option from ₹3,11,990.00</p>"
+                             "<div><a href='/other/dp/B0AAAAAAAA'>Lenovo Legion Gaming Laptop</a><p>-5% ₹1,79,790.00 M.R.P: ₹1,88,890.00</p></div>")
+    r = pages.read_product(page, item, FLOOR, wait_s=3)
+    assert (r.status, r.price) == ("unavailable", None)
+
+
 def test_amazon_says_why_there_is_no_price(page):
     item = next(i for i in CFG["products"] if i["store"] == "Amazon")
     serve(page, item["url"], f"<h1>Lenovo Legion 5</h1><p>{item['model']}</p><p>This item cannot be shipped to your location.</p>")

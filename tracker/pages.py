@@ -166,6 +166,8 @@ def read_product(page, item: dict, floor: int, wait_s: int = 20) -> Result:
         res.status = "unavailable"           # no price: sold-out pages show other laptops' prices
     elif price:
         res.status, res.price, res.listed = "ok", price, listed
+    elif item["store"] == "Amazon" and "see all buying options" in text.lower():
+        res.status, res.note = "unavailable", "Amazon has no main seller for it right now"
     else:
         res.note = f"no price found: {glimpse(region)}"
     return res
