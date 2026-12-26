@@ -1,13 +1,14 @@
-name: HP check
+name: Flipkart page check
 on: {push: {branches: [claude/hp-check]}}
 permissions: {contents: read}
 jobs:
-  hp:
+  look:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    strategy: {fail-fast: false, matrix: {n: [1, 2, 3, 4, 5, 6]}}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.13"}
       - run: pip install -q -r requirements.txt && playwright install --with-deps chromium >/dev/null
-      - run: python hp.py
+      - run: python hp.py ${{ matrix.n }}

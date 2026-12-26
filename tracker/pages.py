@@ -18,9 +18,10 @@ class Result:
     store: str
     title: str
     url: str
-    status: str              # ok | unavailable | blocked | robots | error | mismatch
+    status: str              # ok | unavailable | blocked | robots | error | mismatch | doubtful
     price: int | None = None
     note: str = ""
+    listed: int | None = None    # the price in the page's hidden product data, to compare with
 
     @property
     def key(self) -> str:
@@ -78,6 +79,15 @@ def glimpse(text: str) -> str:
     return " ".join((hint[0] if hint else text).split())[:150] or "empty page"
 
 
+def find_heading(text: str, headings: list[str]) -> int:
+    """Where the product's name starts in the page text, or -1. A page can have other headings too, some
+    of them hidden (Amazon: "Buying options"), so the longest one that is really on show is used."""
+    for h in sorted(headings, key=len, reverse=True):
+        if m := re.search(r"\s+".join(re.escape(w) for w in h.split()[:10]), text):
+            return m.start()
+    return -1
+
+
 def structured_data(page) -> dict:
     """Name, price and stock from the page's schema.org Product data, if it has any."""
     for raw in page.eval_on_selector_all('script[type="application/ld+json"]', "els => els.map(e => e.textContent)"):
@@ -94,9 +104,25 @@ def structured_data(page) -> dict:
                     offer = node.get("offers") or {}
                     offer = offer[0] if isinstance(offer, list) and offer else offer
                     offer = offer if isinstance(offer, dict) else {}
-                    return {"name": str(node.get("name", "")), "stock": str(offer.get("availability", ""))}
+                    amount = re.sub(r"[^\d.]", "", str(offer.get("price") or offer.get("lowPrice") or ""))
+                    listed = int(float(amount)) if re.fullmatch(r"\d+(\.\d+)?", amount) else None
+                    return {"name": str(node.get("name", "")), "stock": str(offer.get("availability", "")), "price": listed}
                 stack.extend(v for v in node.values() if isinstance(v, (dict, list)))
     return {}
+
+
+# Adverts and "similar laptops" have prices too. Hide each other laptop's card before reading a product page.
+HIDE_OTHERS_JS = """wanted => {
+  const other = h => /\\/p\\/|\\/product\\/|\\/products\\/laptops\\/|\\/dp\\//.test(h) && !h.includes(wanted);
+  const names = b => new Set([...b.querySelectorAll('a[href]')].map(x => x.href.split(/[?#]/)[0]).filter(other));
+  for (const a of document.querySelectorAll('a[href]')) {
+    if (!other(a.href) || a.querySelector('h1') || a.closest('h1')) continue;
+    let box = a;
+    for (let up = a.parentElement; up && !up.querySelector('h1') && names(up).size === 1
+         && (up.innerText || '').length < 600; up = up.parentElement) box = up;
+    if (/₹\\s*\\d/.test(box.innerText || '')) box.style.setProperty('display', 'none', 'important');
+  }
+}"""
 
 
 def read_product(page, item: dict, floor: int, wait_s: int = 20) -> Result:
@@ -108,10 +134,14 @@ def read_product(page, item: dict, floor: int, wait_s: int = 20) -> Result:
     text = region = ""
     price, last = None, None
     deadline = time.time() + wait_s
+    wanted = prices.product_id(item["url"])
     while time.time() < deadline:            # shops fill the price in with JavaScript
+        if wanted:
+            page.evaluate(HIDE_OTHERS_JS, wanted)
         text = body_text(page)
-        heading = " ".join(page.locator("h1").all_inner_texts()).strip()
-        start = text.find(heading[:60]) if heading else -1
+        headings = [h.strip() for h in page.locator("h1").all_inner_texts() if h.strip()]
+        heading = " ".join(headings)
+        start = find_heading(text, headings)
         region = text[start:start + 3000] if start >= 0 else ""
         price = prices.selling_price(region, floor)
         if (price and price == last) or (not price and prices.UNAVAILABLE.search(region)):
@@ -121,19 +151,18 @@ def read_product(page, item: dict, floor: int, wait_s: int = 20) -> Result:
 
     data = structured_data(page)
     names = " ".join([page.title(), heading, data.get("name", "")])
-    wanted = prices.product_id(item["url"])
     if len(text) < 3000 and prices.BLOCKED.search(names + " " + text):
         res.status, res.note = "blocked", "the shop asked for a human check"
     elif wanted and wanted not in page.url:
         res.status, res.note = "unavailable", "redirected to another page, usually because it is out of stock"
     elif not region:
-        res.note = f"the product did not load: {glimpse(text)}"
+        res.note = f"the product did not load: {glimpse(text)} (headings: {glimpse(' / '.join(headings) or 'none')})"
     elif prices.squash(item.get("model", "")) not in prices.squash(names + " " + text):
         res.status, res.note = "mismatch", f"model {item['model']} is not on the page"
     elif prices.UNAVAILABLE.search(region[:1500]) or "outofstock" in data.get("stock", "").lower():
         res.status = "unavailable"           # no price: sold-out pages show other laptops' prices
     elif price:
-        res.status, res.price = "ok", price
+        res.status, res.price, res.listed = "ok", price, data.get("price")
     else:
         res.note = f"no price found: {glimpse(region)}"
     return res
@@ -153,9 +182,16 @@ CARDS_JS = """() => {
     const count = b => new Set([...b.querySelectorAll('a[href]')].map(x => x.href.split(/[?#]/)[0]).filter(isProduct)).size;
     if (box !== a && count(box) > 1) continue;
     for (let up = box.parentElement; up && count(up) <= 1 && (up.innerText || '').length < 2500; up = up.parentElement) box = up;
-    if (!seen.has(href)) seen.set(href, box.innerText);
+    if (!seen.has(href)) seen.set(href, box);
   }
-  return [...seen].map(([href, text]) => ({href, text}));
+  // HP puts specs side by side with nothing between them ("9955HX16 GB RAM1 TB SSD"), so also give the
+  // visible pieces of text with spaces between them.
+  const spaced = box => {
+    const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), out = [];
+    for (let n; n = walk.nextNode();) if (n.parentElement.innerText && n.parentElement.checkVisibility()) out.push(n.data.trim());
+    return out.filter(Boolean).join(' ');
+  };
+  return [...seen].map(([href, box]) => ({href, text: box.innerText, spaced: spaced(box)}));
 }"""
 
 
@@ -174,7 +210,7 @@ def read_listing(page, item: dict, rules: dict, floor: int) -> tuple[list[Result
     for card in cards:
         path = urlsplit(urljoin(item["url"], card["href"])).path
         slug = max(path.split("/"), key=len)
-        title = specs.match_card(card["text"], slug, rules)
+        title = specs.match_card(card["text"], slug, rules) or specs.match_card(card["spaced"], slug, rules)
         if not title:
             continue
         price = prices.selling_price(card["text"], floor)
@@ -183,7 +219,7 @@ def read_listing(page, item: dict, rules: dict, floor: int) -> tuple[list[Result
                             "unavailable" if out else "ok" if price else "error",
                             None if out else price, "found on a category page"))
     if not found:                            # shows in the log whether the cards were read properly
-        sample = max(cards, key=lambda c: len(c["text"]))["text"]
+        sample = max(cards, key=lambda c: len(c["spaced"]))["spaced"]
         print(f"{'':11} {'':>11}  {len(cards)} laptop(s) seen, for example: {glimpse(sample)} ({', '.join(specs.problems(sample, rules))})")
     return found, ""
 

@@ -102,6 +102,32 @@ def collect(cfg: dict, only: str, show: bool) -> list[pages.Result]:
     return list(unique.values())
 
 
+def usual_prices() -> dict:
+    """The highest of the last 10 prices saved for each laptop link."""
+    path, past = ROOT / "data" / "prices.csv", {}
+    if path.exists():
+        with path.open(newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                if row["status"] == "ok" and row["price"]:
+                    past.setdefault(pages.Result(row["store"], "", row["url"], "ok").key, []).append(int(row["price"]))
+    return {key: max(found[-10:]) for key, found in past.items()}
+
+
+def doubt(results: list, usual: dict, cfg: dict) -> None:
+    """Hold back a price that would send a mail but looks misread: the page's own product data disagrees,
+    or it fell by more than a quarter and nothing on the page backs it up."""
+    for r in results:
+        if r.status != "ok" or not alerts.level(r.price, r.title, cfg):
+            continue
+        agrees = r.listed and abs(r.listed - r.price) <= r.price * 0.03
+        fell = usual.get(r.key) and r.price < usual[r.key] * 0.75
+        if (r.listed and r.listed >= cfg["min_price"] and not agrees) or (fell and not agrees):
+            r.note = (f"read {alerts.rupees(r.price)}, not trusted: usual price {alerts.rupees(usual[r.key]) if r.key in usual else 'unknown'}, "
+                      f"page data {alerts.rupees(r.listed) if r.listed else 'none'}")
+            r.status, r.price = "doubtful", None
+            print(f"{'doubtful':11} {'-':>11}  {r.store:17} {r.title[:60]}  {r.note}", flush=True)
+
+
 def record(results: list, state: dict, now: str) -> None:
     """Append to the price history only when something changed, and rewrite the summary table."""
     data = ROOT / "data"
@@ -128,7 +154,7 @@ def broken_checks(results: list, state: dict, limit: int) -> list:
     """Checks that have just failed `limit` runs in a row, so silence is never mistaken for 'no deals'."""
     fails, newly = state.setdefault("failures", {}), []
     for r in results:
-        if r.status in ("blocked", "robots", "error", "mismatch"):
+        if r.status in ("blocked", "robots", "error", "mismatch", "doubtful"):
             fails[r.key] = fails.get(r.key, 0) + 1
             if fails[r.key] == limit:
                 newly.append(r)
@@ -153,6 +179,7 @@ def main() -> int:
         return 0
 
     results = collect(cfg, args.only, args.show)
+    doubt(results, usual_prices(), cfg)
     state_path = ROOT / "data" / "state.json"
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
     sent = state.setdefault("alerted", {})

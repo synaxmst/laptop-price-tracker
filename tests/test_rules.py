@@ -194,3 +194,18 @@ def test_alert_goes_out_as_a_github_issue_without_a_password(monkeypatch):
     alerts.send("BUY ALERT: ₹1,49,990 at Croma", "link")
     assert got["path"] == "/repos/someone/laptop-price-tracker/issues" and got["auth"] == "Bearer t"
     assert got["body"] == {"title": "BUY ALERT: ₹1,49,990 at Croma", "body": "@someone\n\nlink"}
+
+
+def test_prices_that_look_misread_are_not_mailed():
+    """26 Dec 2026: six Flipkart laptops were read 15% to 50% too low in one check and mailed as deals."""
+    from tracker.__main__ import doubt
+    def after(price, listed, usual):
+        r = Result("Flipkart", "Legion 5 Ryzen 7 260 RTX 5060 16GB RAM 1TB SSD", "https://f.com/p/itm1", "ok", price, listed=listed)
+        doubt([r], {r.key: usual} if usual else {}, CFG)
+        return r.status, r.price
+    assert after(115990, None, 186490) == ("doubtful", None)       # fell 38%, nothing backs it up
+    assert after(119990, 140990, 140990) == ("doubtful", None)     # the page's own data disagrees
+    assert after(119990, 119990, 186490) == ("ok", 119990)         # a real crash, confirmed by the page data
+    assert after(147990, None, 186490) == ("ok", 147990)           # a normal sale
+    assert after(149990, None, None) == ("ok", 149990)             # a laptop never seen before
+    assert after(186490, 115990, 186490) == ("ok", 186490)         # no mail would be sent, so nothing to hold back

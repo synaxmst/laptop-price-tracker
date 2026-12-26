@@ -101,6 +101,46 @@ def test_hp_store_cards(page):
     assert found[1].title.startswith("RTX 5060, Core i9-14900HX, 16GB RAM, 1TB SSD | omen 16 am0208tx")
 
 
+def test_hp_store_specs_with_no_space_between_them(page):
+    """Copied from the live page, where the specs run together as "9955HX16 GB RAM1 TB SSD"."""
+    def card(link, name, cpu, ssd, gpu, price):
+        specs_ = "".join(f"<span>{s}</span>" for s in ("Windows 11 Home Single Language", cpu, "16 GB RAM", ssd,
+                         '40.6 cm (16"), 2K (1920 x 1200), 165 Hz', f"NVIDIA® GeForce RTX™ {gpu} (8 GB)"))
+        return (f"<li><p>Up to ₹10000.00 Instant Bank Discount &</p><a href='/in-en/shop/products/laptops/{link}'>{name}</a><div>{specs_}</div>"
+                f"<p>IN STOCK</p><p>MRP</p><p>₹5,03,401.00</p><p>SAVE ₹2,73,402.00</p><p>{price}</p><p>Incl. of all taxes</p></li>")
+    item = next(i for i in CFG["listings"] if i["store"] == "HP Store")
+    serve(page, item["url"], "<h1>Gaming</h1><ul>" + "".join([
+        card("omen-16-ap1096ax", "HyperX OMEN 16 inch Gaming Laptop PC 16-ap1096AX", "AMD Ryzen™ 9 - 9955HX", "1 TB SSD", 5060, "₹2,29,999.00"),
+        card("victus-15-fb3096ax", "Victus Gaming Laptop 15-fb3096AX", "AMD Ryzen™ 7 - 260", "512 GB SSD", 5050, "₹1,54,998.99"),
+        card("victus-15-fb3999ax", "Victus Gaming Laptop 15-fb3999AX", "AMD Ryzen™ 7 - 260", "1 TB SSD", 5060, "₹1,48,998.99"),
+    ]) + "</ul>")
+    found, note = pages.read_listing(page, item, CFG["rules"], FLOOR)
+    assert note == "" and [(r.status, r.price) for r in found] == [("ok", 229999), ("ok", 148998)]
+    assert found[0].title.startswith("RTX 5060, Ryzen 9 9955HX, 16GB RAM, 1TB SSD")
+
+
+def test_amazon_page_with_a_second_hidden_heading(page):
+    item = next(i for i in CFG["products"] if i["store"] == "Amazon")
+    serve(page, item["url"], f"<h1 style='display:none'>Buying options</h1><p>Sponsored ₹99,990</p><h1>Laptop {item['model']},\n  16GB  RAM, 1TB SSD</h1>"
+                             "<p>-20% ₹1,49,990 M.R.P.: ₹1,87,000</p><p>In stock</p><button>Add to Cart</button>")
+    r = pages.read_product(page, item, FLOOR, wait_s=4)
+    assert (r.status, r.price) == ("ok", 149990), r.note
+
+
+def test_other_laptops_on_the_page_are_not_read(page):
+    """An advert above the real price must not become this laptop's price, even if the real price is missing."""
+    item = product("Flipkart")
+    advert = ("<div><a href='/acer-aspire/p/itmother1'>Acer Aspire i5</a><p>₹1,04,990</p></div>"
+              "<div><a href='/hp-15/p/itmother2'><p>HP 15</p><p>₹1,14,990</p></a></div>")
+    data = '<script type="application/ld+json">{"@type":"Product","name":"ASUS TUF","offers":{"price":"198000.00"}}</script>'
+    html = f"<div><h1>ASUS TUF F16 {item['model']}</h1></div><div>{advert}</div><div>REAL</div>{data}"
+    serve(page, item["url"], html.replace("REAL", "<p>13% ₹1,98,000</p><p>Buy now</p>"))
+    r = pages.read_product(page, item, FLOOR, wait_s=4)
+    assert (r.status, r.price, r.listed) == ("ok", 198000, 198000)
+    serve(page, item["url"], html.replace("REAL", "<p>Buy now</p>"))
+    assert pages.read_product(page, item, FLOOR, wait_s=3).status == "error"
+
+
 def test_amazon_says_why_there_is_no_price(page):
     item = next(i for i in CFG["products"] if i["store"] == "Amazon")
     serve(page, item["url"], f"<h1>Lenovo Legion 5</h1><p>{item['model']}</p><p>This item cannot be shipped to your location.</p>")
