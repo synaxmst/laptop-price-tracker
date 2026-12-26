@@ -1,6 +1,6 @@
 # Latest prices
 
-Checked 2026-12-26 20:58 IST
+Checked 2026-12-26 21:44 IST
 
 | Price | Store | Laptop | Status |
 |---|---|---|---|
@@ -51,7 +51,6 @@ Checked 2026-12-26 20:58 IST
 | - | Lenovo CTO | [Lenovo Legion Pro 5i Gen 10 Intel 83LU](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LUCTO1WWIN2) | unavailable |
 | - | HP Store | [RTX 5070, Core i9-14900HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0201tx dw8k9pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0201tx-dw8k9pa-acj) | unavailable |
 | - | HP Store | [RTX 5060, Core i7-14650HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0076tx bl2d8pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0076tx-bl2d8pa-acj) | unavailable |
-| - | Flipkart | [Category page](https://www.flipkart.com/gaming/gaming-laptops/pr?sid=4rr%2Ctz1) | error |
 | - | Croma | [Category page](https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806) | blocked |
 | - | Reliance Digital | [Category page](https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa) | blocked |
 | - | Reliance Digital | [Category page](https://www.reliancedigital.in/collection/gaming-laptops-above-125000) | blocked |
