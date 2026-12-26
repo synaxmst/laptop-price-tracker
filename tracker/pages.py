@@ -121,7 +121,7 @@ def read_product(page, item: dict, floor: int, wait_s: int = 20) -> Result:
         res.status, res.note = "unavailable", "redirected to another page, usually because it is out of stock"
     elif not region:
         res.note = "the product did not load"
-    elif prices.squash(item["model"]) not in prices.squash(names + " " + text):
+    elif prices.squash(item.get("model", "")) not in prices.squash(names + " " + text):
         res.status, res.note = "mismatch", f"model {item['model']} is not on the page"
     elif prices.UNAVAILABLE.search(region[:1500]) or "outofstock" in data.get("stock", "").lower():
         res.status = "unavailable"           # no price: sold-out pages show other laptops' prices
@@ -163,10 +163,12 @@ def read_listing(page, item: dict, rules: dict, floor: int) -> tuple[list[Result
         return [], "blocked (human check)" if prices.BLOCKED.search(text) else "no laptops found on the page"
     found = []
     for card in cards:
-        if specs.problems(card["text"], rules):
+        path = urlsplit(urljoin(item["url"], card["href"])).path
+        slug = max(path.split("/"), key=len)
+        title = specs.match_card(card["text"], slug, rules)
+        if not title:
             continue
         price = prices.selling_price(card["text"], floor)
-        title = max((line.strip() for line in card["text"].splitlines()), key=len)[:200]
         out = prices.UNAVAILABLE.search(card["text"])
         found.append(Result(item["store"], title, urljoin(item["url"], card["href"]),
                             "unavailable" if out else "ok" if price else "error",

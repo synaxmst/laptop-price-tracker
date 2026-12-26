@@ -19,16 +19,21 @@ GOOD = [
     "HP OMEN Intel Core i7 14th Gen 14650HX - (24 GB/1 TB SSD/Windows 11 Home/8 GB Graphics/NVIDIA GeForce RTX 5060) 16-am0239TX",
     "HP OMEN 16, Intel Ultra 7 255H(Beats Intel i7-14700), NVIDIA RTX 5060, 64GB DDR5 RAM, 1TB SSD",
     "Laptop AMD Ryzen AI 7 350 RTX 5060 16GB 1TB SSD",
+    "HP Omen 16, Intel Core Ultra 7 255H, 8GB RTX 5050, 24GB DDR5 1TB SSD",
+    "Laptop Ryzen 7 260 RTX 5060 Ti 16GB RAM 1TB SSD",
+    "Acer Predator Helios Neo 16S AI Intel Core Ultra 7 255HX - (16 GB/1 TB SSD/Windows 11 Home/8 GB Graphics/NVIDIA GeForce RTX 5070) PHN16S-71",
 ]
 BAD = [
-    ("Lenovo LOQ 2025 AMD Ryzen 7 250| NVIDIA RTX 5060 8GB (24GB RAM/1TB SSD/144Hz)", "CPU"),
+    ("Lenovo LOQ i7-14700HX RTX 5060 16GB RAM 1TB SSD", "excluded LOQ"),
+    ("Lenovo 2025 AMD Ryzen 7 250| NVIDIA RTX 5060 8GB (24GB RAM/1TB SSD/144Hz)", "CPU"),
     ("Laptop AMD Ryzen 7 170 RTX 5060 16GB RAM 1TB SSD", "CPU"),
     ("Lenovo Legion 5 2025 Intel Core i7-13650HX | NVIDIA RTX 5060 8GB (16GB RAM/1TB SSD)", "CPU"),
     ("ASUS Gaming V16 Intel Core 7 240H RTX 5060 16GB RAM 1TB SSD", "CPU"),
     ("Laptop Intel Core Ultra 7 155H RTX 5060 16GB RAM 1TB SSD", "CPU"),
     ("Laptop Intel Core Ultra 5 235H RTX 5060 16GB RAM 1TB SSD", "CPU"),
-    ("HP Omen 16, Intel Core Ultra 7 255H, 8GB RTX 5050, 24GB DDR5 1TB SSD", "GPU"),
-    ("Laptop Ryzen 7 260 RTX 5060 Ti 16GB RAM 1TB SSD", "GPU"),
+    ("HP Victus Intel Core i7-14650HX RTX 4060 16GB RAM 1TB SSD", "GPU"),
+    ("Laptop Ryzen 7 260 RTX 3050 16GB RAM 1TB SSD", "GPU"),
+    ("Laptop Ryzen 7 260 Radeon Graphics 16GB RAM 1TB SSD", "GPU"),
     ("Asus TUF FX610JM (Intel Core i7 14650HX/16 GB/512 GB SSD/8 GB-NVIDIA GeForce RTX 5060)", "SSD"),
     ("Laptop i7-14650HX RTX 5060 16GB RAM 512GB SSD with 1TB External HDD", "SSD"),
     ("Laptop i7-14650HX RTX 5060 8GB, 8GB RAM, 1TB SSD", "RAM"),
@@ -62,6 +67,36 @@ def test_rejects(title, why):
 ])
 def test_selling_price(text, price):
     assert prices.selling_price(text, 90000) == price
+
+
+SLUG = "hp-hyperx-omen-intel-core-i7-14th-gen-14650hx-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-{}-gaming-laptop"
+CUT = "HP HyperX Omen Intel Core i7 14th Gen 14650HX - (24 GB/1 TB SSD/Windows 11 Home/8 GB Graphics/NVIDIA G...\n₹1,49,990"
+
+
+def test_cut_off_title_is_completed_from_the_link():
+    name = specs.match_card(CUT, SLUG.format(5050), RULES)
+    assert "rtx 5050" in name and alerts.limits(name, CFG) == (140000, 145000)
+    assert alerts.limits(specs.match_card(CUT, SLUG.format(5060), RULES), CFG) == (150000, 160000)
+
+
+@pytest.mark.parametrize("text,slug", [
+    (CUT, SLUG.format(3050)),
+    (CUT, "x"),
+    ("(Refurbished) " + CUT, SLUG.format(5060)),
+    ("Laptop 14650HX i7 RTX 5060\n8 GB DDR5 RAM\n1 TB SSD", SLUG.format(5060)),
+    ("Lenovo LOQ i7-14700HX RTX 5060 16GB RAM 1TB SSD", "lenovo-loq-i7-14700hx-rtx-5060-16-gb-1-tb-ssd"),
+])
+def test_cards_that_must_be_skipped(text, slug):
+    assert specs.match_card(text, slug, RULES) == ""
+
+
+@pytest.mark.parametrize("slug", [
+    "lenovo-legion-5-2025-amd-ryzen-7-octa-core-260-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-165-hz-15ahp10-gaming-laptop",
+    "lenovo-legion-pro-5-wqxga-ips-intel-core-i7-14650hx-32-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-16irx10-gaming-laptop",
+    "acer-predator-helios-neo-16s-ai-intel-core-ultra-7-255-hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-phn16s-71-gaming-laptop",
+])
+def test_real_links_are_understood(slug):
+    assert specs.match_card("Laptop...\n₹1,86,490", slug, RULES)
 
 
 def test_product_id():
@@ -99,6 +134,20 @@ def test_alert_story():
     assert step(149990) == "buy"
     assert step(149990, "unavailable") == ""
     assert step(149990) == "buy"
+
+
+@pytest.mark.parametrize("gpu,price,kind", [
+    ("5050", 140000, "buy"), ("5050", 145000, "close"), ("5050", 145001, ""),
+    ("5060", 150000, "buy"), ("5060", 160000, "close"), ("5070", 150000, "buy"), ("5070 Ti", 160001, ""),
+])
+def test_each_gpu_has_its_own_budget(gpu, price, kind):
+    r = Result("Flipkart", f"Laptop Ryzen 7 260 RTX {gpu} 16GB RAM 1TB SSD", "https://f.com/p/itm1", "ok", price)
+    assert alerts.decide(r, {}, CFG) == kind
+
+
+def test_email_uses_the_budget_of_that_gpu():
+    r = Result("Flipkart", "HP Omen 16 RTX 5050", "https://f.com/p/itm1", "ok", 144000)
+    assert "₹4,000 over budget" in alerts.compose([("close", r)], CFG)[1]
 
 
 def test_email_text():

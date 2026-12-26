@@ -2,7 +2,7 @@
 
 Checks Indian shops every 2 hours for laptops that match exact specs, and emails you when one drops into budget. It runs free on GitHub Actions.
 
-**Current rules:** RTX 5060, 16 GB+ RAM, 1 TB+ SSD, new only, ₹1,50,000 or less.
+**Current rules:** RTX 5050 or above, 16 GB+ RAM, 1 TB+ SSD, new only. Budget: ₹1,40,000 for an RTX 5050, ₹1,50,000 for an RTX 5060 or above.
 **CPU:** Intel Core 14th gen+, Core Ultra 7 255H/HX+, Ryzen 7 260+, Ryzen AI 7 350+, or Ryzen 7/9 HX (8000 series+). Ryzen 7 170 and 250 are rejected.
 
 Shops: Croma, Reliance Digital, Vijay Sales, Flipkart, Amazon and Lenovo India's "Build Your PC" page.
@@ -14,6 +14,7 @@ config.yaml -> robots.txt check -> open page in Chromium -> check it is the righ
             -> read the selling price -> compare with last alert -> alert -> save history
 ```
 
+- **New models:** scans allowed category pages for laptops that fit the rules, then confirms price and stock on the laptop's own page before alerting.
 - **Spec filter** (`tracker/specs.py`): reads CPU, GPU, RAM and SSD from messy shop titles.
 - **Price reader** (`tracker/prices.py`): picks the selling price and ignores MRP, EMI, savings and card-offer prices.
 - **Page reader** (`tracker/pages.py`): waits for prices loaded by JavaScript, notices redirects, wrong models and stock-outs, and configures the Lenovo page without touching the cart.
@@ -22,8 +23,8 @@ config.yaml -> robots.txt check -> open page in Chromium -> check it is the righ
 
 | Email | When |
 |---|---|
-| **BUY ALERT** | ₹1,50,000 or less |
-| **Close to budget** | ₹1,50,001 to ₹1,60,000. A card, exchange or student offer may cover the gap |
+| **BUY ALERT** | ₹1,50,000 or less (RTX 5050: ₹1,40,000 or less) |
+| **Close to budget** | Up to ₹1,60,000 (RTX 5050: up to ₹1,45,000). A card, exchange or student offer may cover the gap |
 | **Not being checked** | A shop failed 12 runs in a row |
 
 Every price change is saved in `data/prices.csv`. The current table is in `data/latest.md`.

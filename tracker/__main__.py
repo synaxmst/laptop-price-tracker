@@ -33,6 +33,14 @@ def load_config() -> dict:
     return cfg
 
 
+def confirm(page, r: pages.Result, cfg: dict, robots) -> pages.Result:
+    """Before alerting on a category-page find, read the laptop's own page for the real price and stock."""
+    if r.status != "ok" or not alerts.level(r.price, r.title, cfg) or not robots.allowed(r.url):
+        return r
+    own = pages.read_product(page, {"store": r.store, "title": r.title, "url": r.url}, cfg["min_price"])
+    return own if own.status in ("ok", "unavailable") else r
+
+
 def collect(cfg: dict, only: str, show: bool) -> list[pages.Result]:
     robots, results = pages.Robots(), []
     jobs = [("product", i) for i in cfg.get("products") or []] + \
@@ -59,6 +67,9 @@ def collect(cfg: dict, only: str, show: bool) -> list[pages.Result]:
                     if note:
                         batch = [pages.Result(item["store"], title, item["url"],
                                               "blocked" if "blocked" in note else "error", note=note)]
+                    else:
+                        print(f"{'scanned':11} {'-':>11}  {item['store']:17} {len(batch)} matching laptop(s) on {item['url']}")
+                    batch = [confirm(page, r, cfg, robots) for r in batch]
             except Exception as e:           # one broken shop must not stop the others
                 batch = [pages.Result(item["store"], title, item["url"], "error", note=str(e).splitlines()[0][:160])]
             finally:

@@ -3,7 +3,7 @@ import pytest
 from playwright.sync_api import sync_playwright
 
 from tracker import pages
-from tracker.__main__ import load_config
+from tracker.__main__ import confirm, load_config
 
 CFG = load_config()
 FLOOR = CFG["min_price"]
@@ -73,7 +73,7 @@ def test_category_page_keeps_only_matching_laptops(page):
     def card(n, title, price):
         return (f"<li><div><a href='/x/p/{n}'><img alt=x></a></div><div><h3><a href='/x/p/{n}?a=1'>{title}</a></h3>"
                 f"<span>{price}</span><span>MRP ₹2,21,213</span></div></li>")
-    item = CFG["listings"][0]
+    item = next(i for i in CFG["listings"] if i["store"] == "Croma")
     serve(page, item["url"], "<h1>Gaming Laptops</h1><ul>" + "".join([
         card(1, "DELL AW15 AMD Ryzen 7 260 Gaming Laptop (16GB, 512GB SSD, NVIDIA GeForce RTX 5060)", "₹1,74,990"),
         card(2, "HP Omen Intel Core Ultra 7 255H Laptop (24GB, 1TB SSD, NVIDIA GeForce RTX 5060)", "₹1,48,990"),
@@ -82,6 +82,25 @@ def test_category_page_keeps_only_matching_laptops(page):
     found, note = pages.read_listing(page, item, CFG["rules"], FLOOR)
     assert note == ""
     assert [(r.price, r.status, r.url) for r in found] == [(148990, "ok", "https://www.croma.com/x/p/2")]
+
+
+def test_cheap_find_is_checked_on_its_own_page(page):
+    """The category page says 1,49,990 for a cut-off title; the laptop's own page has the last word."""
+    slug = ("/hp-hyperx-omen-intel-core-i7-14th-gen-14650hx-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-"
+            "nvidia-geforce-rtx-5060-gaming-laptop/p/itm123")
+    item = next(i for i in CFG["listings"] if i["store"] == "Flipkart")
+    serve(page, item["url"], f"""<h1>HP Gaming Laptops</h1><div><a href="{slug}?pid=1">
+        <div>HP HyperX Omen Intel Core i7 14th Gen 14650HX - (24 GB/1 TB SSD/Windows 11 Home/8 GB Graphics/NVIDIA G...</div>
+        <ul><li>24 GB DDR5 RAM</li><li>1 TB SSD</li></ul><div>₹1,49,990</div><div>₹2,56,816</div><div>31% off</div>
+        <div>Upto ₹64,500 Off on Exchange</div></a></div>""")
+    found, note = pages.read_listing(page, item, CFG["rules"], FLOOR)
+    assert note == "" and [(r.status, r.price) for r in found] == [("ok", 149990)]
+    robots = type("R", (), {"allowed": lambda self, url: True})()
+    own = "<h1>HP HyperX Omen</h1><p>₹1,49,990</p>{}"
+    serve(page, found[0].url, own.format("<button>Buy now</button>"))
+    assert confirm(page, found[0], CFG, robots).status == "ok"
+    serve(page, found[0].url, own.format("<button>Notify Me</button>"))
+    assert confirm(page, found[0], CFG, robots).status == "unavailable"
 
 
 LENOVO = """<h1>Build Your Legion 5</h1><div id=t>₹1,92,585 Incl. Shipping & all Taxes</div><button id=cart>Add to Cart</button>
@@ -105,6 +124,25 @@ def test_lenovo_waits_for_the_new_total(page):
     r = pages.read_lenovo_cto(page, item, FLOOR)
     assert (r.status, r.price) == ("ok", 203853), r.note
     assert page.title() != "CART"
+
+
+@pytest.mark.parametrize("layer", [5, 2147483647])     # above the page only, or above Lenovo's question too
+def test_lenovo_works_under_a_banner(page, layer):
+    item = CFG["lenovo_cto"][0]
+    banner = f"<div style='position:fixed;inset:0;z-index:{layer};background:#eee'>We use cookies</div>"
+    serve(page, item["url"], LENOVO.replace("position:fixed;inset:0;background", "position:fixed;inset:0;z-index:9;background")
+          + banner)
+    r = pages.read_lenovo_cto(page, item, FLOOR)
+    assert (r.status, r.price) == ("ok", 203853), r.note
+    assert page.title() != "CART"
+
+
+def test_sold_out_page_shows_no_price(page):
+    item = product("Flipkart")
+    serve(page, item["url"], "<h1>ASUS TUF F16</h1><p>FX608JMR-RV049WS</p><p>Currently unavailable</p>"
+                             "<p>Similar laptop ₹1,45,199</p>")
+    r = pages.read_product(page, item, FLOOR, wait_s=3)
+    assert (r.status, r.price) == ("unavailable", None)
 
 
 def test_lenovo_without_the_gpu(page):

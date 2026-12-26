@@ -99,12 +99,29 @@ def problems(text: str, rules: dict) -> list[str]:
     out = []
     if re.search(r"refurbish|renewed|pre-?owned|\bused\b|open box", text, re.I):
         out.append("not new")
+    for word in rules.get("exclude") or []:
+        if re.search(rf"\b{re.escape(word)}\b", text, re.I):
+            out.append(f"excluded {word}")
     if not s.cpu_ok:
         out.append(f"CPU {s.cpu or 'unknown'}")
-    if s.gpu != str(rules["gpu"]):
+    if not s.gpu or int(s.gpu[:4]) < rules["gpu_min"]:
         out.append(f"GPU {s.gpu or 'unknown'}")
     if s.ram_gb < rules["min_ram_gb"]:
         out.append(f"RAM {s.ram_gb or 'unknown'}")
     if s.ssd_gb < rules["min_ssd_gb"]:
         out.append(f"SSD {s.ssd_gb or 'unknown'}")
     return out
+
+
+def match_card(text: str, slug: str, rules: dict) -> str:
+    """The laptop's name if a category-page card fits the rules, otherwise ''.
+
+    Shops cut long titles ("...NVIDIA GeFo..."), so missing details are read from the words in the
+    product link. Anything the card does say must still fit the rules."""
+    lines = sorted((line.strip() for line in text.splitlines()), key=len, reverse=True)
+    if lines and not problems(lines[0], rules) and not problems(text, rules):
+        return lines[0][:200]
+    name = slug.replace("-", " ")
+    if problems(name, rules) or any(not p.endswith("unknown") for p in problems(text, rules)):
+        return ""
+    return name[:200]

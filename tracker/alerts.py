@@ -7,6 +7,8 @@ import ssl
 import urllib.request
 from email.message import EmailMessage
 
+from . import specs
+
 REPEAT_DROP = 1000      # alert again only after a further drop of this much
 
 
@@ -21,8 +23,15 @@ def rupees(n: int) -> str:
     return "₹" + ",".join(groups + [tail])
 
 
-def level(price: int, cfg: dict) -> str:
-    return "buy" if price <= cfg["alert_price"] else "close" if price <= cfg["near_price"] else ""
+def limits(title: str, cfg: dict) -> tuple[int, int]:
+    """(alert_price, near_price) for this laptop. A weaker GPU can have a lower budget."""
+    own = (cfg.get("gpu_prices") or {}).get(specs.parse(title, cfg["rules"]).gpu) or cfg
+    return own["alert_price"], own["near_price"]
+
+
+def level(price: int, title: str, cfg: dict) -> str:
+    alert, near = limits(title, cfg)
+    return "buy" if price <= alert else "close" if price <= near else ""
 
 
 def decide(result, state: dict, cfg: dict) -> str:
@@ -32,7 +41,7 @@ def decide(result, state: dict, cfg: dict) -> str:
         return ""
     if result.status != "ok" or not result.price:
         return ""
-    now = level(result.price, cfg)
+    now = level(result.price, result.title, cfg)
     if not now:
         state.pop(result.key, None)          # price went back up: re-arm
         return ""
@@ -49,7 +58,7 @@ def compose(hits: list, cfg: dict) -> tuple[str, str, str]:
     subject = f"{word}: {rupees(best.price)} at {best.store}"
     lines, rows = [], []
     for kind, r in hits:
-        gap = r.price - cfg["alert_price"]
+        gap = r.price - limits(r.title, cfg)[0]
         about = "within budget" if kind == "buy" else f"{rupees(gap)} over budget, check card, exchange and student offers"
         lines += [f"{rupees(r.price)}  {r.store}  ({about})", r.title, r.url, ""]
         rows.append(f"<p><b>{rupees(r.price)}</b> at {html.escape(r.store)} ({about})<br>{html.escape(r.title)}<br>"
