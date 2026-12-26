@@ -118,10 +118,12 @@ def match_card(text: str, slug: str, rules: dict) -> str:
 
     Shops cut long titles ("...NVIDIA GeFo..."), so missing details are read from the words in the
     product link. Anything the card does say must still fit the rules."""
-    lines = sorted((line.strip() for line in text.splitlines()), key=len, reverse=True)
-    if lines and not problems(lines[0], rules) and not problems(text, rules):
-        return lines[0][:200]
     name = slug.replace("-", " ")
-    if problems(name, rules) or any(not p.endswith("unknown") for p in problems(text, rules)):
+    if not problems(text, rules):
+        found = parse(text, rules)
+    elif problems(name, rules) or any(not p.endswith("unknown") for p in problems(text, rules)):
         return ""
-    return name[:200]
+    else:
+        found = parse(name, rules)
+    # The specs go first, so the right budget is used and the GPU is visible in the log and the mail.
+    return f"RTX {found.gpu}, {found.cpu}, {found.ram_gb}GB RAM, {found.ssd_gb // 1000}TB SSD | {name[:120]}"

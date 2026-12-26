@@ -64,6 +64,10 @@ def test_rejects(title, why):
     ("Buy at ₹1,60,980\n₹1,79,990\n₹2,06,390", 179990),
     ("Exchange up to ₹1,20,000 off", None),
     ("EMI from ₹4,501", None),
+    ("MRP\n₹5,35,548.99\nSAVE\n₹2,85,549.99\n₹2,49,999.00\nIncl. of all taxes", 249999),
+    ("MRP ₹3,08,266.00 SAVE ₹1,08,267.00 ₹1,99,999.00", 199999),
+    ("Special Price M.R.P ₹209,990.00 M.R.P M.R.P ₹287,990.00 Save M.R.P ₹78,000.00 (27%)", 209990),
+    ("Special Price\n₹1,99,990.00\nM.R.P\n₹2,39,990.00", 199990),
 ])
 def test_selling_price(text, price):
     assert prices.selling_price(text, 90000) == price
@@ -75,7 +79,7 @@ CUT = "HP HyperX Omen Intel Core i7 14th Gen 14650HX - (24 GB/1 TB SSD/Windows 1
 
 def test_cut_off_title_is_completed_from_the_link():
     name = specs.match_card(CUT, SLUG.format(5050), RULES)
-    assert "rtx 5050" in name and alerts.limits(name, CFG) == (140000, 145000)
+    assert name.startswith("RTX 5050, Core i7-14650HX, 24GB RAM, 1TB SSD") and alerts.limits(name, CFG) == (140000, 145000)
     assert alerts.limits(specs.match_card(CUT, SLUG.format(5060), RULES), CFG) == (150000, 160000)
 
 

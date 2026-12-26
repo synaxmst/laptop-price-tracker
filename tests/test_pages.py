@@ -84,6 +84,32 @@ def test_category_page_keeps_only_matching_laptops(page):
     assert [(r.price, r.status, r.url) for r in found] == [(148990, "ok", "https://www.croma.com/x/p/2")]
 
 
+def test_hp_store_cards(page):
+    """HP keeps the specs in the card, not in the link, and prints the saving before the price."""
+    def card(link, title, cpu, gpu, price, stock):
+        return (f"<li><a href='/in-en/shop/products/laptops/{link}'>{title}</a><p>{cpu}</p><p>16 GB RAM</p><p>1 TB SSD</p>"
+                f"<p>NVIDIA GeForce RTX {gpu} (8 GB)</p><p>Up to ₹10000.00 Instant Bank Discount</p><p>MRP</p><p>₹3,08,266.00</p>"
+                f"<p>SAVE</p><p>₹1,08,267.00</p><p>{price}</p><p>{stock}</p></li>")
+    item = next(i for i in CFG["listings"] if i["store"] == "HP Store")
+    serve(page, item["url"], "<h1>OMEN</h1><ul>" + "".join([
+        card("omen-16-am0076tx-acj", "OMEN Gaming Laptop 16-am0076TX", "Intel Core i7-14650HX", 5060, "₹1,99,999.00", "Out of Stock"),
+        card("omen-16-am0208tx-acj", "OMEN Gaming Laptop 16-am0208TX", "Intel Core i9-14900HX", 5060, "₹1,49,999.00", "In Stock"),
+        card("victus-15-acj", "Victus Gaming Laptop 15", "Intel Core i5-13420H", 5050, "₹1,09,999.00", "In Stock"),
+    ]) + "</ul>")
+    found, note = pages.read_listing(page, item, CFG["rules"], FLOOR)
+    assert note == "" and [(r.status, r.price) for r in found] == [("unavailable", None), ("ok", 149999)]
+    assert found[1].title.startswith("RTX 5060, Core i9-14900HX, 16GB RAM, 1TB SSD | omen 16 am0208tx")
+
+
+def test_amazon_says_why_there_is_no_price(page):
+    item = next(i for i in CFG["products"] if i["store"] == "Amazon")
+    serve(page, item["url"], f"<h1>Lenovo Legion 5</h1><p>{item['model']}</p><p>This item cannot be shipped to your location.</p>")
+    r = pages.read_product(page, item, FLOOR, wait_s=2)
+    assert r.status == "error" and "cannot be shipped" in r.note
+    serve(page, item["url"], "<h4>Click the button below to continue shopping</h4><button>Continue shopping</button>")
+    assert pages.read_product(page, item, FLOOR, wait_s=2).status == "blocked"
+
+
 def test_cheap_find_is_checked_on_its_own_page(page):
     """The category page says 1,49,990 for a cut-off title; the laptop's own page has the last word."""
     slug = ("/hp-hyperx-omen-intel-core-i7-14th-gen-14650hx-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-"

@@ -3,6 +3,8 @@ import re
 
 AMOUNT = re.compile(r"(?:₹|Rs\.?|INR)\s*(\d[\d,]{3,})(?:\.\d{1,2})?", re.I)
 MRP_BEFORE = re.compile(r"\b(m\.?\s*r\.?\s*p\.?|list price)[^₹\d]{0,18}\Z", re.I)   # may be on the line above
+SAVE_BEFORE = re.compile(r"\bsav(e|ings?)\s*:?\s*\Z", re.I)                  # "SAVE" can be on the line above
+SPECIAL_BEFORE = re.compile(r"special price\s*(m\.?\s*r\.?\s*p\.?\s*)?\Z", re.I)   # ASUS store: "Special Price M.R.P ₹..."
 NOT_BEFORE = re.compile(
     r"\b(buy\s+(?:at|for)|was|save|savings?|up\s?to|cashback|discount|emi|bonus|extra|flat|from|exchange|minimum|above)"
     r"[^₹\n\d]{0,18}\Z", re.I)
@@ -11,7 +13,7 @@ NOT_AFTER = re.compile(
 UNAVAILABLE = re.compile(r"currently unavailable|out of stock|sold out|notify me|coming soon", re.I)
 BLOCKED = re.compile(
     r"captcha|are you a (human|robot)|robot check|access denied|unusual traffic|"
-    r"enter the characters you see|verify you are human", re.I)
+    r"click the button below to continue shopping|enter the characters you see|verify you are human", re.I)
 
 
 def selling_price(text: str, floor: int) -> int | None:
@@ -21,7 +23,9 @@ def selling_price(text: str, floor: int) -> int | None:
         if value < floor or value > 1_000_000:
             continue
         before, after = text[max(0, m.start() - 32):m.start()], text[m.end():m.end() + 24]
-        if MRP_BEFORE.search(before) or NOT_BEFORE.search(before) or NOT_AFTER.search(after):
+        if SPECIAL_BEFORE.search(before):
+            return value
+        if SAVE_BEFORE.search(before) or MRP_BEFORE.search(before) or NOT_BEFORE.search(before) or NOT_AFTER.search(after):
             continue
         return value
     return None
@@ -33,7 +37,7 @@ def squash(text: str) -> str:
 
 def product_id(url: str) -> str:
     """The part of a product link that must survive a redirect."""
-    for pattern in (r"/dp/(\w{10})", r"/p/(itm\w+|\d+)", r"/product/.*-(\d{6,})"):
+    for pattern in (r"/dp/(\w{10})", r"/products/laptops/([\w-]+)", r"store\.asus\.com/([\w-]+)\.html", r"/p/(itm\w+|\d+)", r"/product/.*-(\d{6,})"):
         if m := re.search(pattern, url):
             return m[1]
     return ""

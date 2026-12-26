@@ -71,6 +71,13 @@ def body_text(page) -> str:
         return ""
 
 
+def glimpse(text: str) -> str:
+    """What the shop said instead of a price, for the log."""
+    text = re.sub(r"[ \t]+", " ", text or "")
+    hint = re.search(r"[^\n]*(cannot be shipped|can't be shipped|does not ship|buying options|no featured offers)[^\n]*", text, re.I)
+    return " ".join((hint[0] if hint else text).split())[:150] or "empty page"
+
+
 def structured_data(page) -> dict:
     """Name, price and stock from the page's schema.org Product data, if it has any."""
     for raw in page.eval_on_selector_all('script[type="application/ld+json"]', "els => els.map(e => e.textContent)"):
@@ -120,7 +127,7 @@ def read_product(page, item: dict, floor: int, wait_s: int = 20) -> Result:
     elif wanted and wanted not in page.url:
         res.status, res.note = "unavailable", "redirected to another page, usually because it is out of stock"
     elif not region:
-        res.note = "the product did not load"
+        res.note = f"the product did not load: {glimpse(text)}"
     elif prices.squash(item.get("model", "")) not in prices.squash(names + " " + text):
         res.status, res.note = "mismatch", f"model {item['model']} is not on the page"
     elif prices.UNAVAILABLE.search(region[:1500]) or "outofstock" in data.get("stock", "").lower():
@@ -128,13 +135,13 @@ def read_product(page, item: dict, floor: int, wait_s: int = 20) -> Result:
     elif price:
         res.status, res.price = "ok", price
     else:
-        res.note = "no price found"
+        res.note = f"no price found: {glimpse(region)}"
     return res
 
 
 # For every product link, climb to the smallest box that also shows a price.
 CARDS_JS = """() => {
-  const isProduct = h => /\\/p\\/|\\/product\\/|\\/dp\\//.test(h);
+  const isProduct = h => /\\/p\\/|\\/product\\/|\\/products\\/laptops\\/|\\/dp\\//.test(h);
   const seen = new Map();
   for (const a of document.querySelectorAll('a[href]')) {
     if (!isProduct(a.href)) continue;

@@ -51,7 +51,11 @@ products:
      url: "https://www.vijaysales.com/p/248746/lenovo-legion-5-ai-gaming-laptop-amd-ryzen-7-260-16gb-ram-1tb-ssd-15-inch-39-6-cm-wuxga-165hz-ips-display-nvidia-geforce-rtx-5060-8gb-gpu-windows-11-83m00074in"}
   - {store: Flipkart, model: 16-ap0183AX, title: "HP Omen 16 Ryzen AI 7 350 RTX 5060 24GB RAM 1TB SSD",
      url: "https://www.flipkart.com/hp-omen-ai-amd-ryzen-7-octa-core-350-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-16-ap0183ax-gaming-laptop/p/itme140bc7778f30"}
+  - {store: ASUS Store, model: FX608JMI-TU251WS, title: "ASUS TUF F16 2026 i7-14650HX RTX 5060 16GB RAM 1TB SSD",
+     url: "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws.html"}
   # RTX 5070
+  - {store: ASUS Store, model: FX608JPR-QT073WS, title: "ASUS TUF F16 2026 i7-14650HX RTX 5070 16GB RAM 1TB SSD",
+     url: "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws.html"}
   - {store: Flipkart, model: PHN16S-71, title: "Acer Helios Neo 16S Core Ultra 7 255HX RTX 5070 16GB RAM 1TB SSD",
      url: "https://www.flipkart.com/acer-predator-helios-neo-16s-ai-intel-core-ultra-7-255hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5070-phn16s-71-gaming-laptop/p/itmc6d30f6de45a2"}
   - {store: Flipkart, model: FA608PP-QT014WS, title: "ASUS TUF A16 Ryzen 9 8940HX RTX 5070 16GB RAM 1TB SSD",
@@ -74,6 +78,8 @@ products:
 
 # ---- Category pages: finds matching laptops that are not listed above ----
 listings:
+  - {store: HP Store, url: "https://www.hp.com/in-en/shop/laptops-tablets/personal-laptops/omen-laptops.html"}
+  - {store: HP Store, url: "https://www.hp.com/in-en/shop/laptops-tablets/laptop-gaming.html"}
   - {store: Flipkart, url: "https://www.flipkart.com/laptops/~hp-gaming-laptops-india/pr?sid=6bo%2Cb5g"}
   - {store: Flipkart, url: "https://www.flipkart.com/laptops/~lenovo-gaming-laptops/pr?sid=6bo%2Cb5g"}
   - {store: Flipkart, url: "https://www.flipkart.com/laptops/~asus-gaming-laptops-india/pr?sid=6bo%2Cb5g"}
