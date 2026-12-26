@@ -150,6 +150,9 @@ def read_product(page, item: dict, floor: int, wait_s: int = 20) -> Result:
         page.wait_for_timeout(1000)
 
     data = structured_data(page)
+    listed = data.get("price")
+    if item["store"] == "Flipkart" and listed and listed >= floor and f"{listed}" in re.findall(r"\d+", region.replace(",", "")):
+        price = listed                       # Flipkart's own data has the price before exchange and card offers
     names = " ".join([page.title(), heading, data.get("name", "")])
     if len(text) < 3000 and prices.BLOCKED.search(names + " " + text):
         res.status, res.note = "blocked", "the shop asked for a human check"
@@ -162,7 +165,7 @@ def read_product(page, item: dict, floor: int, wait_s: int = 20) -> Result:
     elif prices.UNAVAILABLE.search(region[:1500]) or "outofstock" in data.get("stock", "").lower():
         res.status = "unavailable"           # no price: sold-out pages show other laptops' prices
     elif price:
-        res.status, res.price, res.listed = "ok", price, data.get("price")
+        res.status, res.price, res.listed = "ok", price, listed
     else:
         res.note = f"no price found: {glimpse(region)}"
     return res

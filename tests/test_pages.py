@@ -127,6 +127,15 @@ def test_amazon_page_with_a_second_hidden_heading(page):
     assert (r.status, r.price) == ("ok", 149990), r.note
 
 
+def test_flipkart_offer_price_shown_first(page):
+    """The price with every offer taken off must not be used when the page also gives the normal price."""
+    item = product("Flipkart")
+    data = '<script type="application/ld+json">{"@type":"Product","name":"ASUS TUF","offers":{"price":198000}}</script>'
+    serve(page, item["url"], f"<h1>ASUS TUF F16 {item['model']}</h1><p>₹1,19,990</p><p>13%</p><p>₹1,98,000</p><p>Buy at ₹1,82,490</p>{data}")
+    r = pages.read_product(page, item, FLOOR, wait_s=4)
+    assert (r.status, r.price) == ("ok", 198000)
+
+
 def test_other_laptops_on_the_page_are_not_read(page):
     """An advert above the real price must not become this laptop's price, even if the real price is missing."""
     item = product("Flipkart")
