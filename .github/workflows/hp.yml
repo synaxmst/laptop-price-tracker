@@ -1,11 +1,11 @@
-name: Flipkart page check
+name: Amazon page check
 on: {push: {branches: [claude/hp-check]}}
 permissions: {contents: read}
 jobs:
   look:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    strategy: {fail-fast: false, matrix: {n: [1, 2, 3, 4, 5, 6]}}
+    strategy: {fail-fast: false, matrix: {n: [1, 2, 3, 4, 5]}}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
