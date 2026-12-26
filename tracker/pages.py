@@ -182,6 +182,9 @@ def read_listing(page, item: dict, rules: dict, floor: int) -> tuple[list[Result
         found.append(Result(item["store"], title, urljoin(item["url"], card["href"]),
                             "unavailable" if out else "ok" if price else "error",
                             None if out else price, "found on a category page"))
+    if not found:                            # shows in the log whether the cards were read properly
+        sample = max(cards, key=lambda c: len(c["text"]))["text"]
+        print(f"{'':11} {'':>11}  {len(cards)} laptop(s) seen, for example: {glimpse(sample)} ({', '.join(specs.problems(sample, rules))})")
     return found, ""
 
 

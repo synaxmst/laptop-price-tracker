@@ -108,4 +108,4 @@ lenovo_cto:
 lenovo_pages:
   - "https://www.lenovo.com/in/en/c/laptops/legion-laptops/"
 
-failure_warning_after: 12   # runs in a row; at one run every 2 hours this is about a day
+failure_warning_after: 32   # runs in a row; at one run every 45 minutes this is about a day

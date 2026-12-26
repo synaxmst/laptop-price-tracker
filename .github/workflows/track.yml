@@ -2,7 +2,9 @@ name: Check prices
 
 on:
   schedule:
-    - cron: "17 */2 * * *"   # every 2 hours (UTC); GitHub can start it late
+    - cron: "7,52 */3 * * *"     # these three lines together: every 45 minutes
+    - cron: "37 1-22/3 * * *"
+    - cron: "22 2-23/3 * * *"
   workflow_dispatch:
     inputs:
       test_alert:

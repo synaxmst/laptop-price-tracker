@@ -1,6 +1,6 @@
 # Laptop Price Tracker
 
-Checks Indian shops every 2 hours for laptops that match exact specs, and emails you when one drops into budget. It runs free on GitHub Actions.
+Checks Indian shops every 45 minutes for laptops that match exact specs, and emails you when one drops into budget. It runs free on GitHub Actions.
 
 **Current rules:** RTX 5050 or above, 16 GB+ RAM, 1 TB+ SSD, new only. Budget: ₹1,40,000 for an RTX 5050, ₹1,50,000 for an RTX 5060 or above.
 **CPU:** Intel Core 14th gen+, Core Ultra 7 255H/HX+, Ryzen 7 260+, Ryzen AI 7 350+, or Ryzen 7/9 HX (8000 series+). Ryzen 7 170 and 250 are rejected.
@@ -18,14 +18,14 @@ config.yaml -> robots.txt check -> open page in Chromium -> check it is the righ
 - **Spec filter** (`tracker/specs.py`): reads CPU, GPU, RAM and SSD from messy shop titles.
 - **Price reader** (`tracker/prices.py`): picks the selling price and ignores MRP, EMI, savings and card-offer prices.
 - **Page reader** (`tracker/pages.py`): waits for prices loaded by JavaScript, notices redirects, wrong models and stock-outs, and configures the Lenovo page without touching the cart.
-- **Alerts** (`tracker/alerts.py`): one email per real change, not one every 2 hours.
+- **Alerts** (`tracker/alerts.py`): one email per real change, not one every 45 minutes.
 - **Failure warning:** emails you if a shop cannot be read for about a day, so silence never hides a broken check.
 
 | Email | When |
 |---|---|
 | **BUY ALERT** | ₹1,50,000 or less (RTX 5050: ₹1,40,000 or less) |
 | **Close to budget** | Up to ₹1,60,000 (RTX 5050: up to ₹1,45,000). A card, exchange or student offer may cover the gap |
-| **Not being checked** | A shop failed 12 runs in a row |
+| **Not being checked** | A shop failed 32 runs in a row |
 
 Every price change is saved in `data/prices.csv`. The current table is in `data/latest.md`.
 
@@ -74,7 +74,7 @@ The page tests run the real browser code on small copies of shop pages, so they 
 - **Some shops may block GitHub's servers.** The tracker does not bypass CAPTCHAs or blocks. The log shows `blocked`, and you get a warning email. Running it on a home connection may work better.
 - It follows each site's `robots.txt`. Shops do not allow bots on search pages, so it uses product and category pages.
 - It does not check delivery to your pincode, so confirm that before getting excited.
-- It is not instant. It checks every 2 hours, and GitHub can start runs late.
+- It is not instant. It checks every 45 minutes, and GitHub can start runs late.
 - Bank, exchange and student discounts are not included in the price.
 - On marketplaces such as Flipkart and Amazon, check the seller before paying.
 - Shops change their pages. If one starts failing, its reader may need an update.
