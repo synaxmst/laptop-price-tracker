@@ -6,16 +6,18 @@
   }
  },
  "failures": {
-  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws": 43,
-  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws": 43,
-  "Croma|316160": 48,
-  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 48,
+  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws": 44,
+  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws": 44,
+  "Amazon|B0FY33Z1YB": 1,
+  "Amazon|B0G3VCGXH6": 1,
+  "Croma|316160": 49,
+  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 49,
   "Flipkart|https://www.flipkart.com/gaming/gaming-laptops/pr?sid=4rr%2Ctz1": 6,
   "HP Store|https://www.hp.com/in-en/shop/laptops-tablets/laptop-gaming.html": 2,
   "HP Store|https://www.hp.com/in-en/shop/laptops-tablets/personal-laptops/omen-laptops.html": 2,
-  "Reliance Digital|9263265": 48,
-  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 48,
-  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 48
+  "Reliance Digital|9263265": 49,
+  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 49,
+  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 49
  },
  "last_seen": {
   "Amazon|B0FY33Z1YB": [
@@ -47,8 +49,8 @@
    "unavailable"
   ],
   "Flipkart|itm3a446b6477fd2": [
-   null,
-   "unavailable"
+   170990,
+   "ok"
   ],
   "Flipkart|itm4258682d8b436": [
    134500,
@@ -67,7 +69,7 @@
    "ok"
   ],
   "Flipkart|itm5d0745cd0e132": [
-   189999,
+   199990,
    "ok"
   ],
   "Flipkart|itm6438f9a1e531a": [
@@ -125,6 +127,10 @@
   "Flipkart|itme140bc7778f30": [
    null,
    "unavailable"
+  ],
+  "Flipkart|itmfec58f35c0189": [
+   253490,
+   "ok"
   ],
   "HP Store|hyperx-omen-16-inch-gaming-laptop-pc-16-ap1010ax-dl5j5pa-acj": [
    234998,
