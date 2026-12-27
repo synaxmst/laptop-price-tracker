@@ -1,10 +1,11 @@
 # Latest prices
 
-Checked 2026-12-28 01:49 IST
+Checked 2026-12-28 02:35 IST
 
 | Price | Store | Laptop | Status |
 |---|---|---|---|
 | ₹1,34,500 | Flipkart | [HP Victus 15 Ryzen 7 260 RTX 5050 16GB RAM 1TB SSD](https://www.flipkart.com/hp-victus-ai-amd-ryzen-7-octa-core-260-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-15-fb3102ax-gaming-laptop/p/itm4258682d8b436) | ok |
+| ₹1,50,316 | Flipkart | [RTX 5050, Ryzen 7 260, 24GB RAM, 1TB SSD / hp victus ai amd ryzen 7 octa core 260 24 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx 5050 15 fb3185ax ](https://www.flipkart.com/hp-victus-ai-amd-ryzen-7-octa-core-260-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-15-fb3185ax-gaming-laptop/p/itm08bbf58218363) | ok |
 | ₹1,57,806 | Flipkart | [RTX 5050, Core i5-14450HX, 16GB RAM, 1TB SSD / acer nitro 5 intel core i5 14th gen 14450hx 16 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx 5050 an516 7](https://www.flipkart.com/acer-nitro-5-intel-core-i5-14th-gen-14450hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-an516-74g1-gaming-laptop/p/itm59838fd89d02e) | ok |
 | ₹1,67,802 | Flipkart | [RTX 5050, Core i7-14650HX, 16GB RAM, 1TB SSD / acer nitro 5 intel core i7 14th gen 14650hx 16 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx 5050 an516 7](https://www.flipkart.com/acer-nitro-5-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-an516-74g1-gaming-laptop/p/itmd2dc4dc2b2cd4) | ok |
 | ₹1,70,990 | Flipkart | [Lenovo Legion 5 Ryzen 7 260 RTX 5050 16GB RAM 1TB SSD](https://www.flipkart.com/lenovo-legion-5-2025-amd-ryzen-7-octa-core-260-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-165-hz-15ahp10-gaming-laptop/p/itm3a446b6477fd2) | ok |
