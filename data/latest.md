@@ -1,6 +1,6 @@
 # Latest prices
 
-Checked 2026-12-28 21:28 IST
+Checked 2026-12-28 22:14 IST
 
 | Price | Store | Laptop | Status |
 |---|---|---|---|
@@ -23,7 +23,6 @@ Checked 2026-12-28 21:28 IST
 | ₹2,24,990 | Flipkart | [ASUS TUF F16 2026 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.flipkart.com/asus-tuf-gaming-f16-2026-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-144-hz-fx608jmi-tu251ws-laptop/p/itmb8efdf6b1c10a) | ok |
 | ₹2,24,990 | Vijay Sales | [ASUS TUF F16 2026 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.vijaysales.com/p/260044/asus-tuf-f16-gaming-laptop-14th-gen-intel-core-i7-16gb-ram-1tb-ssd-16-inch-40-64-cm-fhd-display-8gb-nvidia-geforce-rtx-5060-graphics-windows-11-ms-office-fx608jmi-tu251ws) | ok |
 | ₹2,29,999 | HP Store | [RTX 5060, Ryzen 9 9955HX, 16GB RAM, 1TB SSD / hyperx omen 16 inch gaming laptop pc 16 ap1096ax dq1j2pa acj](https://www.hp.com/in-en/shop/products/laptops/hyperx-omen-16-inch-gaming-laptop-pc-16-ap1096ax-dq1j2pa-acj) | ok |
-| ₹2,34,490 | Flipkart | [RTX 5070, Core Ultra 9 275HX, 32GB RAM, 1TB SSD / lenovo legion pro 5 wqxga oled intel core ultra 9 275hx 32 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx ](https://www.flipkart.com/lenovo-legion-pro-5-wqxga-oled-intel-core-ultra-9-275hx-32-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5070-16iax10-gaming-laptop/p/itm0968b6925c1fe) | ok |
 | ₹2,34,590 | Lenovo CTO | [RTX 5060, Core Ultra 7 255HX, 16GB RAM, 1TB SSD / Lenovo Legion 5i Gen 10 Intel](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F0CTO1WWIN2) | ok |
 | ₹2,34,998 | HP Store | [RTX 5060, Ryzen 7 8745HX, 16GB RAM, 1TB SSD / hyperx omen 16 inch gaming laptop pc 16 ap1010ax dl5j5pa acj](https://www.hp.com/in-en/shop/products/laptops/hyperx-omen-16-inch-gaming-laptop-pc-16-ap1010ax-dl5j5pa-acj) | ok |
 | ₹2,35,990 | Flipkart | [ASUS TUF A16 Ryzen 9 8940HX RTX 5070 16GB RAM 1TB SSD](https://www.flipkart.com/asus-tuf-gaming-a16-2025-office-2024-m365-basic-amd-ryzen-9-16-core-8940hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5070-165-hz-fa608pp-qt014ws-laptop/p/itm6438f9a1e531a) | ok |
