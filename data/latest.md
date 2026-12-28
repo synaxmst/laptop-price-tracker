@@ -1,6 +1,6 @@
 # Latest prices
 
-Checked 2026-12-28 11:35 IST
+Checked 2026-12-28 12:23 IST
 
 | Price | Store | Laptop | Status |
 |---|---|---|---|
