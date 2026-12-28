@@ -48,6 +48,8 @@ def decide(result, state: dict, cfg: dict) -> str:
     old = state.get(result.key)
     if not old or (now == "buy" and old["level"] == "close") or result.price <= old["price"] - REPEAT_DROP:
         return now
+    if now == "close" and old["level"] == "buy":
+        state[result.key] = {"level": now, "price": result.price}   # left the budget: mail again if it comes back
     return ""
 
 

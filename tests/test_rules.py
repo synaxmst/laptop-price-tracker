@@ -209,3 +209,14 @@ def test_prices_that_look_misread_are_not_mailed():
     assert after(147990, None, 186490) == ("ok", 147990)           # a normal sale
     assert after(149990, None, None) == ("ok", 149990)             # a laptop never seen before
     assert after(186490, 115990, 186490) == ("ok", 186490)         # no mail would be sent, so nothing to hold back
+
+
+def test_mails_again_after_leaving_the_budget():
+    """A false 1,19,990 on 26 Dec 2026 silenced the real drop from 1,40,990 to 1,34,500 later that day."""
+    state = {}
+    def seen(price):
+        r = Result("Flipkart", "HP Victus 15 Ryzen 7 260 RTX 5050 16GB RAM 1TB SSD", "https://f.com/p/itm1", "ok", price)
+        if kind := alerts.decide(r, state, CFG):
+            state[r.key] = {"level": kind, "price": price}
+        return kind
+    assert [seen(p) for p in (119990, 140990, 140990, 134500, 134500)] == ["buy", "", "", "buy", ""]
