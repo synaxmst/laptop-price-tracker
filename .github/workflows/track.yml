@@ -42,12 +42,14 @@ jobs:
         id: gate
         if: ${{ github.event_name == 'schedule' || inputs.timer }}
         run: |
-          last=$(curl -fsS -H "Authorization: Bearer $GITHUB_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/commits?path=data&per_page=1" | jq -r '.[0].commit.committer.date') || last=""
+          last=$(curl -fsS --retry 2 --max-time 20 -H "Authorization: Bearer $GITHUB_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/commits?path=data&per_page=1" | jq -r '.[0].commit.committer.date') || last=""
           age=$(( ( $(date +%s) - $(date -d "${last:-1970-01-01}" +%s || echo 0) ) / 60 ))
           echo "Last check was saved $age minutes ago"
           if [ "$age" -lt 33 ]; then echo "skip=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v7
         if: ${{ steps.gate.outputs.skip != 'yes' }}
+        with:
+          ref: main              # the newest prices, even if this check waited in a queue
       - uses: actions/setup-python@v7
         if: ${{ steps.gate.outputs.skip != 'yes' }}
         with:
@@ -71,7 +73,7 @@ jobs:
           git add data
           git diff --cached --quiet && exit 0
           git commit -m "Update prices"
-          git pull --rebase && git push
+          git pull --rebase -X theirs && git push    # if both changed, keep this newer check
       - name: Start the timer for the next check
         if: ${{ !cancelled() && !inputs.test_alert && steps.gate.outputs.skip != 'yes' }}
         run: gh workflow run next-check.yml --repo "$GITHUB_REPOSITORY" --ref main
