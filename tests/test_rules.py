@@ -31,7 +31,7 @@ BAD = [
     ("ASUS Gaming V16 Intel Core 7 240H RTX 5060 16GB RAM 1TB SSD", "CPU"),
     ("Laptop Intel Core Ultra 7 155H RTX 5060 16GB RAM 1TB SSD", "CPU"),
     ("Laptop Intel Core Ultra 5 235H RTX 5060 16GB RAM 1TB SSD", "CPU"),
-    ("HP Victus Intel Core i7-14650HX RTX 4060 16GB RAM 1TB SSD", "GPU"),
+    ("HP Omen Intel Core i7-14650HX RTX 4060 16GB RAM 1TB SSD", "GPU"),
     ("Laptop Ryzen 7 260 RTX 3050 16GB RAM 1TB SSD", "GPU"),
     ("Laptop Ryzen 7 260 Radeon Graphics 16GB RAM 1TB SSD", "GPU"),
     ("Asus TUF FX610JM (Intel Core i7 14650HX/16 GB/512 GB SSD/8 GB-NVIDIA GeForce RTX 5060)", "SSD"),
@@ -220,3 +220,12 @@ def test_mails_again_after_leaving_the_budget():
             state[r.key] = {"level": kind, "price": price}
         return kind
     assert [seen(p) for p in (119990, 140990, 140990, 134500, 134500)] == ["buy", "", "", "buy", ""]
+
+
+def test_victus_is_never_a_match():
+    """AK does not want the Victus, whichever GPU it has. Titles as Flipkart shows them, whole and cut off."""
+    slug = "hp-victus-ai-amd-ryzen-7-octa-core-260-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-gaming-laptop"
+    for gpu in (5050, 5060, 5070):
+        assert "excluded Victus" in specs.problems(f"HP Victus 15 Ryzen 7 260 RTX {gpu} 16GB RAM 1TB SSD", CFG["rules"])
+    assert specs.match_card("HP Victus AI AMD Ryzen 7 Octa Core 260 - (16 GB/1 TB SSD/Windows 11 Home/8 GB Graphics/NVIDIA Ge...", slug, CFG["rules"]) == ""
+    assert not [i for i in CFG["products"] if "victus" in i["title"].lower()]

@@ -112,7 +112,8 @@ def test_hp_store_specs_with_no_space_between_them(page):
     serve(page, item["url"], "<h1>Gaming</h1><ul>" + "".join([
         card("omen-16-ap1096ax", "HyperX OMEN 16 inch Gaming Laptop PC 16-ap1096AX", "AMD Ryzen™ 9 - 9955HX", "1 TB SSD", 5060, "₹2,29,999.00"),
         card("victus-15-fb3096ax", "Victus Gaming Laptop 15-fb3096AX", "AMD Ryzen™ 7 - 260", "512 GB SSD", 5050, "₹1,54,998.99"),
-        card("victus-15-fb3999ax", "Victus Gaming Laptop 15-fb3999AX", "AMD Ryzen™ 7 - 260", "1 TB SSD", 5060, "₹1,48,998.99"),
+        card("omen-15-xx3999ax", "OMEN Gaming Laptop 15-xx3999AX", "AMD Ryzen™ 7 - 260", "1 TB SSD", 5060, "₹1,48,998.99"),
+        card("victus-15-fb3998ax", "Victus Gaming Laptop 15-fb3998AX", "AMD Ryzen™ 7 - 260", "1 TB SSD", 5060, "₹1,28,998.99"),
     ]) + "</ul>")
     found, note = pages.read_listing(page, item, CFG["rules"], FLOOR)
     assert note == "" and [(r.status, r.price) for r in found] == [("ok", 229999), ("ok", 148998)]

@@ -15,7 +15,7 @@ rules:
   intel_ultra_min_model: 255    # 255H / 255HX and above, H or HX only
   ryzen_min_model: 260          # Ryzen 100/200 series: 260+, so no 170 or 250
   ryzen_ai_min_model: 350       # Ryzen AI 7 / AI 9
-  exclude: [LOQ]                # never alert for these, even when the specs fit
+  exclude: [LOQ, Victus]        # never alert for these, even when the specs fit
   ryzen_hx_allowed: true        # Ryzen 7/9 8000HX and 9000HX (e.g. 8745HX, 8940HX)
 
 # ---- Exact products ----
@@ -73,8 +73,6 @@ products:
      url: "https://www.amazon.in/HP-Upgradeable-Response-Office24-am0240tx/dp/B0G3VCGXH6"}
   - {store: Flipkart, model: FX608JHI-TU225WS, title: "ASUS TUF F16 2026 i7-14650HX RTX 5050 16GB RAM 1TB SSD",
      url: "https://www.flipkart.com/asus-tuf-gaming-f16-2026-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-144-hz-fx608jhi-tu225ws-laptop/p/itmde630859152d4"}
-  - {store: Flipkart, model: 15-fb3102AX, title: "HP Victus 15 Ryzen 7 260 RTX 5050 16GB RAM 1TB SSD",
-     url: "https://www.flipkart.com/hp-victus-ai-amd-ryzen-7-octa-core-260-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-15-fb3102ax-gaming-laptop/p/itm4258682d8b436"}
 
 # ---- Category pages: finds matching laptops that are not listed above ----
 listings:
