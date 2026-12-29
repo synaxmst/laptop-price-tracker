@@ -6,30 +6,30 @@
   }
  },
  "failures": {
-  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws": 115,
-  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws": 115,
-  "Croma|316160": 120,
-  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 120,
-  "Flipkart|https://www.flipkart.com/gaming/gaming-laptops/pr?sid=4rr%2Ctz1": 13,
-  "Flipkart|itm07fa55fee8239": 1,
-  "Flipkart|itm0eff8c6ef94a7": 1,
-  "Flipkart|itm397e9698a1fa7": 1,
-  "Flipkart|itm3a446b6477fd2": 1,
-  "Flipkart|itm45464a7ec8250": 1,
-  "Flipkart|itm4a94b60efda9c": 1,
-  "Flipkart|itm6438f9a1e531a": 1,
-  "Flipkart|itm941aa64dad2a5": 1,
-  "Flipkart|itma78eb4b7b4454": 1,
-  "Flipkart|itmabdfb2dd5fa1e": 1,
-  "Flipkart|itmb8efdf6b1c10a": 1,
-  "Flipkart|itmc6d30f6de45a2": 1,
-  "Flipkart|itmde630859152d4": 1,
-  "Flipkart|itme140bc7778f30": 1,
+  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws": 116,
+  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws": 116,
+  "Croma|316160": 121,
+  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 121,
+  "Flipkart|https://www.flipkart.com/gaming/gaming-laptops/pr?sid=4rr%2Ctz1": 14,
+  "Flipkart|itm07fa55fee8239": 2,
+  "Flipkart|itm0eff8c6ef94a7": 2,
+  "Flipkart|itm397e9698a1fa7": 2,
+  "Flipkart|itm3a446b6477fd2": 2,
+  "Flipkart|itm45464a7ec8250": 2,
+  "Flipkart|itm4a94b60efda9c": 2,
+  "Flipkart|itm6438f9a1e531a": 2,
+  "Flipkart|itm941aa64dad2a5": 2,
+  "Flipkart|itma78eb4b7b4454": 2,
+  "Flipkart|itmabdfb2dd5fa1e": 2,
+  "Flipkart|itmb8efdf6b1c10a": 2,
+  "Flipkart|itmc6d30f6de45a2": 2,
+  "Flipkart|itmde630859152d4": 2,
+  "Flipkart|itme140bc7778f30": 2,
   "HP Store|https://www.hp.com/in-en/shop/laptops-tablets/laptop-gaming.html": 2,
   "HP Store|https://www.hp.com/in-en/shop/laptops-tablets/personal-laptops/omen-laptops.html": 2,
-  "Reliance Digital|9263265": 120,
-  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 120,
-  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 120
+  "Reliance Digital|9263265": 121,
+  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 121,
+  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 121
  },
  "last_seen": {
   "Amazon|B0FM3WC2QY": [
@@ -193,7 +193,7 @@
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F0CTO1WWIN2": [
-   234590,
+   232589,
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F1CTO1WWIN2": [
@@ -201,7 +201,7 @@
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F2CTO1WWIN1": [
-   238258,
+   235257,
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F3CTO1WWIN1": [
@@ -213,7 +213,7 @@
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LTCTO1WWIN2": [
-   207988,
+   206988,
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LUCTO1WWIN2": [
@@ -221,7 +221,7 @@
    "unavailable"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83M0CTO1WWIN2": [
-   203853,
+   201853,
    "ok"
   ],
   "Vijay Sales|240724": [
