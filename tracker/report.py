@@ -1,4 +1,4 @@
-"""python -m tracker.report [--month 2026-12] [--send]
+"""python -m tracker.report [--month 2026-12 | --now] [--send]
 
 A monthly graph of each day's lowest price. It reads data/daily.csv, which every check updates."""
 import argparse
@@ -173,12 +173,17 @@ def main() -> int:
     from .__main__ import load_config
     ap = argparse.ArgumentParser(prog="python -m tracker.report")
     ap.add_argument("--month", default="", help="e.g. 2026-12; the default is last month, once")
+    ap.add_argument("--now", action="store_true", help="this month so far")
     ap.add_argument("--send", action="store_true", help="email the finished report")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     month = args.month or f"{datetime.now(IST).date().replace(day=1) - timedelta(days=1):%Y-%m}"
-    path = ROOT / "data" / "reports" / f"{month}.png"
-    if not args.month and not args.send and path.exists():
+    name = month
+    if args.now:                             # its own file name, so the full report still comes next month
+        month = f"{datetime.now(IST):%Y-%m}"
+        name = f"{month}-so-far"
+    path = ROOT / "data" / "reports" / f"{name}.png"
+    if not args.month and not args.now and not args.send and path.exists():
         return 0                             # last month's report is already done
     laptops = pick(read_daily(ROOT / "data" / "daily.csv"), month, load_config())
     if not laptops:
@@ -186,7 +191,8 @@ def main() -> int:
         return 0
     if args.send:
         repo = os.environ.get("GITHUB_REPOSITORY", "")
-        alerts.send(*compose(laptops, month, f"https://raw.githubusercontent.com/{repo}/main/data/reports/{month}.png"))
+        subject, text = compose(laptops, month, f"https://raw.githubusercontent.com/{repo}/main/data/reports/{name}.png")
+        alerts.send(subject + (" so far" if args.now else ""), text)
         print(f"Sent the {month} report.")
         return 0
     draw(laptops, month, path)

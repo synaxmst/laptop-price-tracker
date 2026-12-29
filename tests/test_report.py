@@ -53,3 +53,16 @@ def test_graph_of_a_single_day_and_a_full_month(tmp_path):
     report.draw([full, laptop({date(2027, 1, 1): 180000})], "2027-01", tmp_path / "r" / "a.png")
     report.draw([laptop({date(2027, 1, 1): 160000})], "2027-01", tmp_path / "r" / "b.png")
     assert (tmp_path / "r" / "a.png").stat().st_size > 10000
+
+
+def test_a_graph_so_far_does_not_replace_the_monthly_report(tmp_path, monkeypatch):
+    sent, today = [], report.datetime.now(report.IST).strftime("%Y-%m-%d")
+    monkeypatch.setattr(report, "ROOT", tmp_path)
+    monkeypatch.setattr(report.alerts, "send", lambda subject, text: sent.append((subject, text)))
+    (tmp_path / "data").mkdir()
+    report.save_daily(tmp_path / "data" / "daily.csv", [result(180000)], today)
+    for extra in ([], ["--send"]):
+        monkeypatch.setattr("sys.argv", ["report", "--now", *extra])
+        assert report.main() == 0
+    assert [p.name for p in (tmp_path / "data" / "reports").iterdir()] == [f"{today[:7]}-so-far.png"]
+    assert sent[0][0].endswith("so far") and f"{today[:7]}-so-far.png" in sent[0][1]

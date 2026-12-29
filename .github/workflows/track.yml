@@ -13,6 +13,10 @@ on:
         description: Only send a test alert
         type: boolean
         default: false
+      report_now:
+        description: Also email this month's price graph so far
+        type: boolean
+        default: false
       timer:
         description: Leave this off (the timer uses it)
         type: boolean
@@ -69,7 +73,7 @@ jobs:
         id: report
         if: ${{ !cancelled() && !inputs.test_alert && steps.gate.outputs.skip != 'yes' }}
         continue-on-error: true
-        run: python -m tracker.report
+        run: python -m tracker.report ${{ inputs.report_now && '--now' || '' }}
       - name: Save price history
         id: save
         if: ${{ !cancelled() && !inputs.test_alert && steps.gate.outputs.skip != 'yes' }}
@@ -82,7 +86,7 @@ jobs:
           git pull --rebase -X theirs && git push    # if both changed, keep this newer check
       - name: Email the monthly report
         if: ${{ !cancelled() && steps.report.outputs.new == 'yes' && steps.save.outcome == 'success' }}
-        run: python -m tracker.report --send
+        run: python -m tracker.report --send ${{ inputs.report_now && '--now' || '' }}
       - name: Start the timer for the next check
         if: ${{ !cancelled() && !inputs.test_alert && steps.gate.outputs.skip != 'yes' }}
         run: gh workflow run next-check.yml --repo "$GITHUB_REPOSITORY" --ref main
