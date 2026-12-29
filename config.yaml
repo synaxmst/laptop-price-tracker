@@ -38,6 +38,8 @@ products:
      url: "https://www.flipkart.com/hp-omen-slim-intel-core-ultra-7-255h-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-16-an0015tx-gaming-laptop/p/itmabdfb2dd5fa1e"}
   - {store: Flipkart, model: 16-am0239TX, title: "HP Omen 16 i7-14650HX RTX 5060 24GB RAM 1TB SSD",
      url: "https://www.flipkart.com/hp-omen-intel-core-i7-14th-gen-14650hx-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-16-am0239tx-gaming-laptop/p/itm397e9698a1fa7"}
+  - {store: Amazon, model: am0239TX, title: "HP Omen 16 i7-14650HX RTX 5060 24GB RAM 1TB SSD",
+     url: "https://www.amazon.in/HP-i7-14650HX-Upgradeable-Office24-am0239TX/dp/B0FM3WC2QY"}
   - {store: Flipkart, model: 15-ga0005TX, title: "HP HyperX Omen 15 i7-14650HX RTX 5060 24GB RAM 1TB SSD",
      url: "https://www.flipkart.com/hp-hyperx-omen-intel-core-i7-14th-gen-14650-hx-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-15ga0005tx-gaming-laptop/p/itm0eff8c6ef94a7"}
   - {store: Vijay Sales, model: 15-ga0005TX, title: "HP HyperX Omen 15 i7-14650HX RTX 5060 24GB RAM 1TB SSD",
