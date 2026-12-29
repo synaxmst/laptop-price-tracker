@@ -10,7 +10,7 @@ from pathlib import Path
 import yaml
 from playwright.sync_api import sync_playwright
 
-from . import alerts, pages, specs
+from . import alerts, pages, report, specs
 
 ROOT = Path(__file__).resolve().parent.parent
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -142,6 +142,7 @@ def record(results: list, state: dict, now: str) -> None:
             if r.status in ("ok", "unavailable") and seen.get(r.key) != [r.price, r.status]:
                 out.writerow([now, r.store, r.title, r.price or "", r.status, r.url])
                 seen[r.key] = [r.price, r.status]
+    report.save_daily(data / "daily.csv", results, now[:10])
     rows = sorted(results, key=lambda r: (r.status != "ok", r.price or 10**9))
     table = "\n".join(f"| {alerts.rupees(r.price) if r.price else '-'} | {r.store} | "
                       f"[{r.title.replace('|', '/')}]({r.url}) | {r.status} |" for r in rows)

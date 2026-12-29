@@ -65,7 +65,13 @@ jobs:
       - name: Check prices
         if: ${{ !inputs.test_alert && steps.gate.outputs.skip != 'yes' }}
         run: python -m tracker
+      - name: Draw last month's price graph (once a month)
+        id: report
+        if: ${{ !cancelled() && !inputs.test_alert && steps.gate.outputs.skip != 'yes' }}
+        continue-on-error: true
+        run: python -m tracker.report
       - name: Save price history
+        id: save
         if: ${{ !cancelled() && !inputs.test_alert && steps.gate.outputs.skip != 'yes' }}
         run: |
           git config user.name "github-actions[bot]"
@@ -74,6 +80,9 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Update prices"
           git pull --rebase -X theirs && git push    # if both changed, keep this newer check
+      - name: Email the monthly report
+        if: ${{ !cancelled() && steps.report.outputs.new == 'yes' && steps.save.outcome == 'success' }}
+        run: python -m tracker.report --send
       - name: Start the timer for the next check
         if: ${{ !cancelled() && !inputs.test_alert && steps.gate.outputs.skip != 'yes' }}
         run: gh workflow run next-check.yml --repo "$GITHUB_REPOSITORY" --ref main

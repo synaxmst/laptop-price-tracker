@@ -45,6 +45,12 @@ No email password or secrets are needed. When a price drops, the tracker opens a
 
 Issues and price history in a public repository can be seen by anyone. They contain only laptop prices and your GitHub username.
 
+## Monthly price report
+
+At the start of each month you get an email with a graph of last month's prices, one point per day. It shows the six cheapest laptops on your full budget and the two cheapest backups. The graphs are kept in `data/reports`, and the daily prices are in `data/daily.csv`.
+
+To draw one yourself: `python -m tracker.report --month 2026-12`
+
 ## Run on your own computer
 
 ```
