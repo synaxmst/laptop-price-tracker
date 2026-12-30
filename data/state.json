@@ -6,19 +6,30 @@
   }
  },
  "failures": {
-  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws": 125,
-  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws": 125,
-  "Amazon|B0FM3WC2QY": 4,
-  "Amazon|B0FY33Z1YB": 4,
-  "Amazon|B0G3VCGXH6": 1,
-  "Croma|316160": 130,
-  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 130,
+  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws": 126,
+  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws": 126,
+  "Croma|316160": 131,
+  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 131,
   "Flipkart|https://www.flipkart.com/gaming/gaming-laptops/pr?sid=4rr%2Ctz1": 15,
+  "Flipkart|itm07fa55fee8239": 1,
+  "Flipkart|itm0eff8c6ef94a7": 1,
+  "Flipkart|itm397e9698a1fa7": 1,
+  "Flipkart|itm3a446b6477fd2": 1,
+  "Flipkart|itm45464a7ec8250": 1,
+  "Flipkart|itm4a94b60efda9c": 1,
+  "Flipkart|itm6438f9a1e531a": 1,
+  "Flipkart|itm941aa64dad2a5": 1,
+  "Flipkart|itma78eb4b7b4454": 1,
+  "Flipkart|itmabdfb2dd5fa1e": 1,
+  "Flipkart|itmb8efdf6b1c10a": 1,
+  "Flipkart|itmc6d30f6de45a2": 1,
+  "Flipkart|itmde630859152d4": 1,
+  "Flipkart|itme140bc7778f30": 1,
   "HP Store|https://www.hp.com/in-en/shop/laptops-tablets/laptop-gaming.html": 2,
   "HP Store|https://www.hp.com/in-en/shop/laptops-tablets/personal-laptops/omen-laptops.html": 2,
-  "Reliance Digital|9263265": 130,
-  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 130,
-  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 130
+  "Reliance Digital|9263265": 131,
+  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 131,
+  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 131
  },
  "last_seen": {
   "Amazon|B0FM3WC2QY": [
@@ -182,7 +193,7 @@
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F0CTO1WWIN2": [
-   232589,
+   234590,
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F1CTO1WWIN2": [
@@ -190,7 +201,7 @@
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F2CTO1WWIN1": [
-   235257,
+   238258,
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F3CTO1WWIN1": [
@@ -202,7 +213,7 @@
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LTCTO1WWIN2": [
-   206988,
+   207988,
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LUCTO1WWIN2": [
@@ -210,7 +221,7 @@
    "unavailable"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83M0CTO1WWIN2": [
-   201853,
+   203853,
    "ok"
   ],
   "Vijay Sales|240724": [
