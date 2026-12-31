@@ -1,6 +1,6 @@
 # Latest prices
 
-Checked 2026-12-31 08:05 IST
+Checked 2026-12-31 08:51 IST
 
 | Price | Store | Laptop | Status |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Checked 2026-12-31 08:05 IST
 | ₹5,02,096 | Flipkart | [RTX 5080, Core Ultra 9 386H, 32GB RAM, 2TB SSD / asus rog zephyrus g16 oled 2026 intel core ultra 9 386h latest 32 gb 2 tb ssd windows 11 home 16 gb graphics nvidia gefo](https://www.flipkart.com/asus-rog-zephyrus-g16-oled-2026-intel-core-ultra-9-386h-latest-32-gb-2-tb-ssd-windows-11-home-16-gb-graphics-nvidia-geforce-rtx-5080-240-hz-gu606aw-tb043ws-gaming-laptop/p/itm7485ce6c208d0) | ok |
 | - | Croma | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.croma.com/asus-tuf-f16-fx608jmr-rv049ws-intel-core-i7-14th-generation-gaming-laptop-16gb-1tb-ssd-windows-11-home-8gb-graphics-16-inch-165-hz-full-hd-ips-display-nvidia-geforce-rtx-5060-ms-office-home-2024-jaeger-gray-2-20-kg-/p/316160) | blocked |
 | - | Reliance Digital | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.reliancedigital.in/product/asus-tuf-f16-fx608jmr-rv049ws-gaming-laptop-intel-core-i7-14650hx16-gb1-tb-ssd8-gb-nvidia-geforce-rtx-5060-laptop-gpuwindows-11-homemicrosoft-office-2024wuxga-4064-cm-16-inch-jaeger-gray-mbp1vw-9263265) | blocked |
-| - | Vijay Sales | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.vijaysales.com/p/240724/asus-tuf-f16-gaming-laptop-intel-core-i7-16gb-ddr5-ram-1tb-ssd-16-inch-40-64-cm-fhd-display-nvidia-rtx-5060-8gb-graphics-windows-11-ms-office-fx608jmr-rv049ws) | blocked |
+| - | Vijay Sales | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.vijaysales.com/p/240724/asus-tuf-f16-gaming-laptop-intel-core-i7-16gb-ddr5-ram-1tb-ssd-16-inch-40-64-cm-fhd-display-nvidia-rtx-5060-8gb-graphics-windows-11-ms-office-fx608jmr-rv049ws) | unavailable |
 | - | Amazon | [Lenovo Legion 5 Ryzen 7 260 RTX 5060 16GB RAM 1TB SSD](https://www.amazon.in/Lenovo-Legion-Windows-83M00074IN-Powered/dp/B0FY33Z1YB) | blocked |
 | - | Flipkart | [HP Omen Slim 16 Core Ultra 7 255H RTX 5060 24GB RAM 1TB SSD](https://www.flipkart.com/hp-omen-slim-intel-core-ultra-7-255h-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-16-an0015tx-gaming-laptop/p/itmabdfb2dd5fa1e) | unavailable |
 | - | Flipkart | [HP Omen 16 i7-14650HX RTX 5060 24GB RAM 1TB SSD](https://www.flipkart.com/hp-omen-intel-core-i7-14th-gen-14650hx-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-16-am0239tx-gaming-laptop/p/itm397e9698a1fa7) | unavailable |
