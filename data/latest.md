@@ -1,6 +1,6 @@
 # Latest prices
 
-Checked 2027-01-01 02:17 IST
+Checked 2027-01-01 03:02 IST
 
 | Price | Store | Laptop | Status |
 |---|---|---|---|
@@ -52,6 +52,7 @@ Checked 2027-01-01 02:17 IST
 | - | HP Store | [RTX 5070, Core i9-14900HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0201tx dw8k9pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0201tx-dw8k9pa-acj) | unavailable |
 | - | HP Store | [RTX 5060, Core i7-14650HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0076tx bl2d8pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0076tx-bl2d8pa-acj) | unavailable |
 | - | HP Store | [RTX 5060, Ryzen 9 9955HX, 16GB RAM, 1TB SSD / hyperx omen 16 inch gaming laptop pc 16 ap1096ax dq1j2pa acj](https://www.hp.com/in-en/shop/products/laptops/hyperx-omen-16-inch-gaming-laptop-pc-16-ap1096ax-dq1j2pa-acj) | unavailable |
+| - | Flipkart | [Category page](https://www.flipkart.com/gaming/gaming-laptops/pr?sid=4rr%2Ctz1) | error |
 | - | Croma | [Category page](https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806) | blocked |
 | - | Reliance Digital | [Category page](https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa) | blocked |
 | - | Reliance Digital | [Category page](https://www.reliancedigital.in/collection/gaming-laptops-above-125000) | blocked |
