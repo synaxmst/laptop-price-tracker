@@ -1,6 +1,6 @@
 # Latest prices
 
-Checked 2027-01-01 22:50 IST
+Checked 2027-01-01 23:35 IST
 
 | Price | Store | Laptop | Status |
 |---|---|---|---|
@@ -12,7 +12,6 @@ Checked 2027-01-01 22:50 IST
 | ₹1,98,000 | Flipkart | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.flipkart.com/asus-tuf-gaming-f16-2025-office-2024-m365-basic-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-165-hz-fx608jmr-rv049ws-laptop/p/itm941aa64dad2a5) | ok |
 | ₹1,99,990 | Flipkart | [RTX 5060, Core i7 14th gen, 16GB RAM, 1TB SSD / dell alienware 16 aurora i7 14th gen microsoft office home 2024 intel core 7 240h 16 gb 1 tb ssd windows 11 home 8 gb gr](https://www.flipkart.com/dell-alienware-16-aurora-i7-14th-gen-microsoft-office-home-2024-intel-core-7-240h-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-oan1625000901mino-gaming-laptop/p/itm5d0745cd0e132) | ok |
 | ₹2,01,853 | Lenovo CTO | [RTX 5060, Ryzen 7 260, 16GB RAM, 1TB SSD / Lenovo Legion 5 Gen 10 AMD](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83M0CTO1WWIN2) | ok |
-| ₹2,01,990 | Flipkart | [ASUS TUF F16 2026 i7-14650HX RTX 5050 16GB RAM 1TB SSD](https://www.flipkart.com/asus-tuf-gaming-f16-2026-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-144-hz-fx608jhi-tu225ws-laptop/p/itmde630859152d4) | ok |
 | ₹2,06,988 | Lenovo CTO | [RTX 5060, Ryzen 7 8745HX, 16GB RAM, 1TB SSD / Lenovo Legion Pro 5 Gen 10 AMD 83LT](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LTCTO1WWIN2) | ok |
 | ₹2,09,990 | Flipkart | [RTX 5050, Core i7-14650HX, 16GB RAM, 1TB SSD / asus tuf gaming 16 2026 intel core i7 14th gen 14650hx 16 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx 5](https://www.flipkart.com/asus-tuf-gaming-16-2026-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-144-hz-fx610jh-tu064ws-laptop/p/itmd10a177add390) | ok |
 | ₹2,13,999 | Flipkart | [Acer Helios Neo 16S Core Ultra 7 255HX RTX 5070 16GB RAM 1TB SSD](https://www.flipkart.com/acer-predator-helios-neo-16s-ai-intel-core-ultra-7-255hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5070-phn16s-71-gaming-laptop/p/itmc6d30f6de45a2) | ok |
@@ -21,6 +20,7 @@ Checked 2027-01-01 22:50 IST
 | ₹2,23,890 | Flipkart | [RTX 5060, Core i7-14650HX, 32GB RAM, 1TB SSD / lenovo legion pro 5 wqxga ips intel core i7 14650hx 32 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx 5060](https://www.flipkart.com/lenovo-legion-pro-5-wqxga-ips-intel-core-i7-14650hx-32-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-16irx10-gaming-laptop/p/itma462b2a58a46a) | ok |
 | ₹2,24,990 | Flipkart | [ASUS TUF F16 2026 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.flipkart.com/asus-tuf-gaming-f16-2026-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-144-hz-fx608jmi-tu251ws-laptop/p/itmb8efdf6b1c10a) | ok |
 | ₹2,24,990 | Vijay Sales | [ASUS TUF F16 2026 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.vijaysales.com/p/260044/asus-tuf-f16-gaming-laptop-14th-gen-intel-core-i7-16gb-ram-1tb-ssd-16-inch-40-64-cm-fhd-display-8gb-nvidia-geforce-rtx-5060-graphics-windows-11-ms-office-fx608jmi-tu251ws) | ok |
+| ₹2,30,000 | Flipkart | [ASUS TUF F16 2026 i7-14650HX RTX 5050 16GB RAM 1TB SSD](https://www.flipkart.com/asus-tuf-gaming-f16-2026-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-144-hz-fx608jhi-tu225ws-laptop/p/itmde630859152d4) | ok |
 | ₹2,32,589 | Lenovo CTO | [RTX 5060, Core Ultra 7 255HX, 16GB RAM, 1TB SSD / Lenovo Legion 5i Gen 10 Intel](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F0CTO1WWIN2) | ok |
 | ₹2,34,998 | HP Store | [RTX 5060, Ryzen 7 8745HX, 16GB RAM, 1TB SSD / hyperx omen 16 inch gaming laptop pc 16 ap1010ax dl5j5pa acj](https://www.hp.com/in-en/shop/products/laptops/hyperx-omen-16-inch-gaming-laptop-pc-16-ap1010ax-dl5j5pa-acj) | ok |
 | ₹2,35,257 | Lenovo CTO | [RTX 5060, Ryzen 9 9955HX, 16GB RAM, 1TB SSD / Lenovo Legion Pro 5 Gen 10 AMD 83F2](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F2CTO1WWIN1) | ok |
