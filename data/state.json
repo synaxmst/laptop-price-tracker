@@ -6,16 +6,16 @@
   }
  },
  "failures": {
-  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws": 210,
-  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws": 210,
-  "Croma|316160": 215,
-  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 215,
+  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws": 211,
+  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws": 211,
+  "Croma|316160": 216,
+  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 216,
   "Flipkart|https://www.flipkart.com/gaming/gaming-laptops/pr?sid=4rr%2Ctz1": 24,
   "HP Store|https://www.hp.com/in-en/shop/laptops-tablets/laptop-gaming.html": 2,
   "HP Store|https://www.hp.com/in-en/shop/laptops-tablets/personal-laptops/omen-laptops.html": 2,
-  "Reliance Digital|9263265": 215,
-  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 215,
-  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 215
+  "Reliance Digital|9263265": 216,
+  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 216,
+  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 216
  },
  "last_seen": {
   "Amazon|B0FM3WC2QY": [
@@ -179,7 +179,7 @@
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F0CTO1WWIN2": [
-   234590,
+   232589,
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F1CTO1WWIN2": [
@@ -187,7 +187,7 @@
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F2CTO1WWIN1": [
-   238258,
+   235257,
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F3CTO1WWIN1": [
@@ -199,7 +199,7 @@
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LTCTO1WWIN2": [
-   207988,
+   206988,
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LUCTO1WWIN2": [
@@ -207,7 +207,7 @@
    "unavailable"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83M0CTO1WWIN2": [
-   203853,
+   201853,
    "ok"
   ],
   "Vijay Sales|240724": [
