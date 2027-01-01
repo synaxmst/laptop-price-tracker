@@ -1,15 +1,16 @@
 # Latest prices
 
-Checked 2027-01-01 12:58 IST
+Checked 2027-01-01 13:44 IST
 
 | Price | Store | Laptop | Status |
 |---|---|---|---|
 | ₹1,57,806 | Flipkart | [RTX 5050, Core i5-14450HX, 16GB RAM, 1TB SSD / acer nitro 5 intel core i5 14th gen 14450hx 16 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx 5050 an516 7](https://www.flipkart.com/acer-nitro-5-intel-core-i5-14th-gen-14450hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-an516-74g1-gaming-laptop/p/itm59838fd89d02e) | ok |
 | ₹1,67,802 | Flipkart | [RTX 5050, Core i7-14650HX, 16GB RAM, 1TB SSD / acer nitro 5 intel core i7 14th gen 14650hx 16 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx 5050 an516 7](https://www.flipkart.com/acer-nitro-5-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-an516-74g1-gaming-laptop/p/itmd2dc4dc2b2cd4) | ok |
-| ₹1,76,499 | Flipkart | [HP Omen 16 Core Ultra 7 255H RTX 5050 24GB RAM 1TB SSD](https://www.flipkart.com/hp-omen-16-intel-core-ultra-7-255-h-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-16-am0240tx-gaming-laptop/p/itma78eb4b7b4454) | ok |
+| ₹1,68,617 | Flipkart | [HP Omen 16 Core Ultra 7 255H RTX 5050 24GB RAM 1TB SSD](https://www.flipkart.com/hp-omen-16-intel-core-ultra-7-255-h-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-16-am0240tx-gaming-laptop/p/itma78eb4b7b4454) | ok |
 | ₹1,79,990 | Flipkart | [HP HyperX Omen 15 i7-14650HX RTX 5060 24GB RAM 1TB SSD](https://www.flipkart.com/hp-hyperx-omen-intel-core-i7-14th-gen-14650-hx-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-15ga0005tx-gaming-laptop/p/itm0eff8c6ef94a7) | ok |
 | ₹1,86,490 | Flipkart | [Lenovo Legion 5 Ryzen 7 260 RTX 5060 16GB RAM 1TB SSD](https://www.flipkart.com/lenovo-legion-5-2025-amd-ryzen-7-octa-core-260-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-165-hz-15ahp10-gaming-laptop/p/itm07fa55fee8239) | ok |
 | ₹1,98,000 | Flipkart | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.flipkart.com/asus-tuf-gaming-f16-2025-office-2024-m365-basic-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-165-hz-fx608jmr-rv049ws-laptop/p/itm941aa64dad2a5) | ok |
+| ₹1,99,990 | Flipkart | [RTX 5060, Core i7 14th gen, 16GB RAM, 1TB SSD / dell alienware 16 aurora i7 14th gen microsoft office home 2024 intel core 7 240h 16 gb 1 tb ssd windows 11 home 8 gb gr](https://www.flipkart.com/dell-alienware-16-aurora-i7-14th-gen-microsoft-office-home-2024-intel-core-7-240h-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-oan1625000901mino-gaming-laptop/p/itm5d0745cd0e132) | ok |
 | ₹2,01,990 | Flipkart | [ASUS TUF F16 2026 i7-14650HX RTX 5050 16GB RAM 1TB SSD](https://www.flipkart.com/asus-tuf-gaming-f16-2026-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-144-hz-fx608jhi-tu225ws-laptop/p/itmde630859152d4) | ok |
 | ₹2,03,853 | Lenovo CTO | [RTX 5060, Ryzen 7 260, 16GB RAM, 1TB SSD / Lenovo Legion 5 Gen 10 AMD](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83M0CTO1WWIN2) | ok |
 | ₹2,07,988 | Lenovo CTO | [RTX 5060, Ryzen 7 8745HX, 16GB RAM, 1TB SSD / Lenovo Legion Pro 5 Gen 10 AMD 83LT](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LTCTO1WWIN2) | ok |
@@ -51,7 +52,6 @@ Checked 2027-01-01 12:58 IST
 | - | HP Store | [RTX 5070, Core i9-14900HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0201tx dw8k9pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0201tx-dw8k9pa-acj) | unavailable |
 | - | HP Store | [RTX 5060, Core i7-14650HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0076tx bl2d8pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0076tx-bl2d8pa-acj) | unavailable |
 | - | HP Store | [RTX 5060, Ryzen 9 9955HX, 16GB RAM, 1TB SSD / hyperx omen 16 inch gaming laptop pc 16 ap1096ax dq1j2pa acj](https://www.hp.com/in-en/shop/products/laptops/hyperx-omen-16-inch-gaming-laptop-pc-16-ap1096ax-dq1j2pa-acj) | unavailable |
-| - | Flipkart | [Category page](https://www.flipkart.com/gaming/gaming-laptops/pr?sid=4rr%2Ctz1) | error |
 | - | Croma | [Category page](https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806) | blocked |
 | - | Reliance Digital | [Category page](https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa) | blocked |
 | - | Reliance Digital | [Category page](https://www.reliancedigital.in/collection/gaming-laptops-above-125000) | blocked |
