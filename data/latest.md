@@ -1,6 +1,6 @@
 # Latest prices
 
-Checked 2027-01-01 09:56 IST
+Checked 2027-01-01 10:42 IST
 
 | Price | Store | Laptop | Status |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Checked 2027-01-01 09:56 IST
 | - | ASUS Store | [ASUS TUF F16 2026 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws.html) | blocked |
 | - | ASUS Store | [ASUS TUF F16 2026 i7-14650HX RTX 5070 16GB RAM 1TB SSD](https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws.html) | blocked |
 | - | Flipkart | [HP Omen 16 i7-14650HX RTX 5050 24GB RAM 1TB SSD](https://www.flipkart.com/hp-omen-intel-core-i7-14th-gen-14650hx-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-16-am0241tx-gaming-laptop/p/itm45464a7ec8250) | unavailable |
-| - | Amazon | [HP Omen 16 Core Ultra 7 255H RTX 5050 24GB RAM 1TB SSD](https://www.amazon.in/HP-Upgradeable-Response-Office24-am0240tx/dp/B0G3VCGXH6) | unavailable |
+| - | Amazon | [HP Omen 16 Core Ultra 7 255H RTX 5050 24GB RAM 1TB SSD](https://www.amazon.in/HP-Upgradeable-Response-Office24-am0240tx/dp/B0G3VCGXH6) | blocked |
 | - | Lenovo CTO | [Lenovo Legion Pro 5i Gen 10 Intel 83LU](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LUCTO1WWIN2) | unavailable |
 | - | HP Store | [RTX 5070, Core i9-14900HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0201tx dw8k9pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0201tx-dw8k9pa-acj) | unavailable |
 | - | HP Store | [RTX 5060, Core i7-14650HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0076tx bl2d8pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0076tx-bl2d8pa-acj) | unavailable |
