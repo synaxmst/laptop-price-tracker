@@ -1,6 +1,6 @@
 # Latest prices
 
-Checked 2027-01-02 07:51 IST
+Checked 2027-01-02 08:36 IST
 
 | Price | Store | Laptop | Status |
 |---|---|---|---|
@@ -14,7 +14,6 @@ Checked 2027-01-02 07:51 IST
 | ₹2,01,990 | Flipkart | [ASUS TUF F16 2026 i7-14650HX RTX 5050 16GB RAM 1TB SSD](https://www.flipkart.com/asus-tuf-gaming-f16-2026-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-144-hz-fx608jhi-tu225ws-laptop/p/itmde630859152d4) | ok |
 | ₹2,03,853 | Lenovo CTO | [RTX 5060, Ryzen 7 260, 16GB RAM, 1TB SSD / Lenovo Legion 5 Gen 10 AMD](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83M0CTO1WWIN2) | ok |
 | ₹2,07,988 | Lenovo CTO | [RTX 5060, Ryzen 7 8745HX, 16GB RAM, 1TB SSD / Lenovo Legion Pro 5 Gen 10 AMD 83LT](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LTCTO1WWIN2) | ok |
-| ₹2,09,990 | Flipkart | [RTX 5050, Core i7-14650HX, 16GB RAM, 1TB SSD / asus tuf gaming 16 2026 intel core i7 14th gen 14650hx 16 gb 1 tb ssd windows 11 home 8 gb graphics nvidia geforce rtx 5](https://www.flipkart.com/asus-tuf-gaming-16-2026-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-144-hz-fx610jh-tu064ws-laptop/p/itmd10a177add390) | ok |
 | ₹2,13,999 | Flipkart | [Acer Helios Neo 16S Core Ultra 7 255HX RTX 5070 16GB RAM 1TB SSD](https://www.flipkart.com/acer-predator-helios-neo-16s-ai-intel-core-ultra-7-255hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5070-phn16s-71-gaming-laptop/p/itmc6d30f6de45a2) | ok |
 | ₹2,17,570 | Flipkart | [Lenovo Legion 5 Ryzen 7 260 RTX 5050 16GB RAM 1TB SSD](https://www.flipkart.com/lenovo-legion-5-2025-amd-ryzen-7-octa-core-260-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5050-165-hz-15ahp10-gaming-laptop/p/itm3a446b6477fd2) | ok |
 | ₹2,19,463 | Lenovo CTO | [RTX 5060, Ryzen AI 7 350, 16GB RAM, 1TB SSD / Lenovo Legion 5 Gen 10 AMD Ryzen AI](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F1CTO1WWIN2) | ok |
@@ -34,6 +33,7 @@ Checked 2027-01-02 07:51 IST
 | ₹2,70,999 | HP Store | [RTX 5060, Core i9-14900HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0208tx dv2s1pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0208tx-dv2s1pa-acj) | ok |
 | ₹3,24,999 | Flipkart | [RTX 5070, Core i7-14650HX, 16GB RAM, 1TB SSD / acer predator helios neo 16 intel core i7 14th gen 14650hx 16 gb 1 tb ssd windows 11 home 12 gb graphics nvidia geforce ](https://www.flipkart.com/acer-predator-helios-neo-16-intel-core-i7-14th-gen-14650hx-16-gb-1-tb-ssd-windows-11-home-12-gb-graphics-nvidia-geforce-rtx-5070-phn16-i31-gaming-laptop/p/itm111d032f1afb1) | ok |
 | ₹3,59,517 | Flipkart | [RTX 5070 Ti, Core Ultra 9 275HX, 32GB RAM, 1TB SSD / lenovo intel core ultra 9 275hx 32 gb 1 tb ssd windows 11 home 12 gb graphics nvidia geforce rtx 5070 ti legion pro 5 16](https://www.flipkart.com/lenovo-intel-core-ultra-9-275hx-32-gb-1-tb-ssd-windows-11-home-12-gb-graphics-nvidia-geforce-rtx-5070-ti-legion-pro-5-16iax10h-gaming-laptop/p/itmae2e498411181) | ok |
+| ₹4,49,990 | Flipkart | [RTX 5070 Ti, Core Ultra 9 386H, 32GB RAM, 1TB SSD / asus rog zephyrus g16 oled 2026 intel core ultra 9 386h latest 32 gb 1 tb ssd windows 11 home 12 gb graphics nvidia gefo](https://www.flipkart.com/asus-rog-zephyrus-g16-oled-2026-intel-core-ultra-9-386h-latest-32-gb-1-tb-ssd-windows-11-home-12-gb-graphics-nvidia-geforce-rtx-5070-ti-240-hz-gu606ar-tb112ws-gaming-laptop/p/itmf7405c7fb19fb) | ok |
 | ₹5,29,990 | Flipkart | [RTX 5080, Core Ultra 9 386H, 32GB RAM, 2TB SSD / asus rog zephyrus g16 oled 2026 intel core ultra 9 386h latest 32 gb 2 tb ssd windows 11 home 16 gb graphics nvidia gefo](https://www.flipkart.com/asus-rog-zephyrus-g16-oled-2026-intel-core-ultra-9-386h-latest-32-gb-2-tb-ssd-windows-11-home-16-gb-graphics-nvidia-geforce-rtx-5080-240-hz-gu606aw-tb043ws-gaming-laptop/p/itm7485ce6c208d0) | ok |
 | - | Croma | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.croma.com/asus-tuf-f16-fx608jmr-rv049ws-intel-core-i7-14th-generation-gaming-laptop-16gb-1tb-ssd-windows-11-home-8gb-graphics-16-inch-165-hz-full-hd-ips-display-nvidia-geforce-rtx-5060-ms-office-home-2024-jaeger-gray-2-20-kg-/p/316160) | blocked |
 | - | Reliance Digital | [ASUS TUF F16 i7-14650HX RTX 5060 16GB RAM 1TB SSD](https://www.reliancedigital.in/product/asus-tuf-f16-fx608jmr-rv049ws-gaming-laptop-intel-core-i7-14650hx16-gb1-tb-ssd8-gb-nvidia-geforce-rtx-5060-laptop-gpuwindows-11-homemicrosoft-office-2024wuxga-4064-cm-16-inch-jaeger-gray-mbp1vw-9263265) | blocked |
@@ -52,6 +52,7 @@ Checked 2027-01-02 07:51 IST
 | - | Lenovo CTO | [Lenovo Legion Pro 5i Gen 10 Intel 83LU](https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LUCTO1WWIN2) | unavailable |
 | - | HP Store | [RTX 5070, Core i9-14900HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0201tx dw8k9pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0201tx-dw8k9pa-acj) | unavailable |
 | - | HP Store | [RTX 5060, Core i7-14650HX, 16GB RAM, 1TB SSD / omen gaming laptop 16 am0076tx bl2d8pa acj](https://www.hp.com/in-en/shop/products/laptops/omen-gaming-laptop-16-am0076tx-bl2d8pa-acj) | unavailable |
+| - | Flipkart | [Category page](https://www.flipkart.com/gaming/gaming-laptops/pr?sid=4rr%2Ctz1) | error |
 | - | Croma | [Category page](https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806) | blocked |
 | - | Reliance Digital | [Category page](https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa) | blocked |
 | - | Reliance Digital | [Category page](https://www.reliancedigital.in/collection/gaming-laptops-above-125000) | blocked |
