@@ -6,19 +6,19 @@
   }
  },
  "failures": {
-  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws": 231,
-  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws": 231,
-  "Amazon|B0FM3WC2QY": 2,
-  "Amazon|B0FY33Z1YB": 2,
-  "Amazon|B0G3VCGXH6": 2,
-  "Croma|316160": 236,
-  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 236,
+  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jmi-tu251ws": 232,
+  "ASUS Store|gaming-laptop-asus-tuf-gaming-f16-fx608jpr-qt073ws": 232,
+  "Amazon|B0FM3WC2QY": 3,
+  "Amazon|B0FY33Z1YB": 3,
+  "Amazon|B0G3VCGXH6": 3,
+  "Croma|316160": 237,
+  "Croma|https://www.croma.com/computers-tablets/laptops/gaming-laptops/c/806": 237,
   "Flipkart|https://www.flipkart.com/gaming/gaming-laptops/pr?sid=4rr%2Ctz1": 25,
   "HP Store|https://www.hp.com/in-en/shop/laptops-tablets/laptop-gaming.html": 2,
   "HP Store|https://www.hp.com/in-en/shop/laptops-tablets/personal-laptops/omen-laptops.html": 2,
-  "Reliance Digital|9263265": 236,
-  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 236,
-  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 236
+  "Reliance Digital|9263265": 237,
+  "Reliance Digital|https://www.reliancedigital.in/collection/gaming-laptops-above-125000": 237,
+  "Reliance Digital|https://www.reliancedigital.in/collection/new-rtx-50-series-laptop-ctwa": 237
  },
  "last_seen": {
   "Amazon|B0FM3WC2QY": [
@@ -78,7 +78,7 @@
    "ok"
   ],
   "Flipkart|itm5d0745cd0e132": [
-   178888,
+   199990,
    "ok"
   ],
   "Flipkart|itm6438f9a1e531a": [
@@ -190,15 +190,15 @@
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F2CTO1WWIN1": [
-   238258,
+   238257,
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F3CTO1WWIN1": [
-   243602,
+   243601,
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83F3CTO1WWIN2": [
-   267733,
+   267732,
    "ok"
   ],
   "Lenovo CTO|https://www.lenovo.com/in/en/configurator/cto/?bundleId=83LTCTO1WWIN2": [
